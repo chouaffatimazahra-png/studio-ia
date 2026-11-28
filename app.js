@@ -455,29 +455,41 @@ function startSite(savedData) {
   /* PACKS */
   // « 299 » + monnaie → « $299 » (USD), « 290 € » (EUR), sinon « 24 900 » (DA : la monnaie s'affiche à côté)
   const money = (v) => { const c = String(SITE.currency || "").toUpperCase(); return c === "USD" || c === "$" ? `$${esc(v)}` : c === "EUR" || c === "€" ? `${esc(v)} €` : esc(v); };
+  // nom traduit si i18n en a un (ex. « Vidéo d'essai » / « Trial video »), sinon le nom du pack
+  const packName = (p) => { const k = `pack.${p.id}.name`, v = t(k); return v === k ? p.name : v; };
   function renderPacks() {
-    $("#packsGrid").innerHTML = PACKS.map((p) => {
+    $("#packsGrid").innerHTML = PACKS.filter((p) => !p.mini).map((p) => {
       const feats = t(`pack.${p.id}.f`);
       return `
       <div class="pack reveal ${firstRender ? "" : "in"} ${p.featured ? "featured" : ""} ${state.pack === p.id ? "selected" : ""}" data-id="${p.id}">
         ${p.featured ? `<span class="badge">${t("packs.popular")}</span>` : ""}
-        <h3>${p.name}</h3>
+        <h3>${packName(p)}</h3>
         <div class="price">${p.price && p.price !== "—"
           ? `<small class="from">${t("packs.from")}</small>${money(p.price)} <small>${p.period === "une fois" ? `${esc(SITE.currency || "")} · ${t("period.once")}` : `${esc(SITE.currency || "")} ${t("period.month")}`}</small>`
           : `<span class="quote">${t("packs.quote")}</span>`}</div>
         <p class="desc">${t(`pack.${p.id}.desc`)}</p>
         <ul>${(Array.isArray(feats) ? feats : p.features).map((f) => `<li>${f}</li>`).join("")}</ul>
-        <button class="btn ${p.featured ? "" : "btn-ghost"}" data-pick="${p.id}">${t("packs.choose")} ${p.name}</button>
+        <button class="btn ${p.featured ? "" : "btn-ghost"}" data-pick="${p.id}">${t("packs.choose")} ${packName(p)}</button>
       </div>`;
     }).join("");
+    // petite case à part sous les packs : la vidéo d'essai (prix fixe, une seule fois)
+    const mini = $("#packsMini");
+    if (mini) mini.innerHTML = PACKS.filter((p) => p.mini && p.price && p.price !== "—").map((p) => `
+      <div class="pack-mini reveal ${firstRender ? "" : "in"} ${state.pack === p.id ? "selected" : ""}" data-id="${p.id}">
+        <div class="mini-txt"><span class="mini-tag">${t("packs.trialTag")}</span><h3>${packName(p)}</h3><p>${t(`pack.${p.id}.desc`)}</p></div>
+        <div class="mini-buy"><div class="price">${money(p.price)} <small>${esc(SITE.currency || "")} · ${t("period.once")}</small></div>
+          <button class="btn btn-ghost" data-pick="${p.id}">${t("packs.choose")}</button></div>
+      </div>`).join("");
   }
-  $("#packsGrid").onclick = (e) => {
+  const pickPack = (e) => {
     const b = e.target.closest("[data-pick]"); if (!b) return;
     state.pack = b.dataset.pick;
-    document.querySelectorAll(".pack").forEach((p) => p.classList.toggle("selected", p.dataset.id === state.pack));
+    document.querySelectorAll(".pack, .pack-mini").forEach((p) => p.classList.toggle("selected", p.dataset.id === state.pack));
     update();
     $("#commande").scrollIntoView();
   };
+  $("#packsGrid").onclick = pickPack;
+  if ($("#packsMini")) $("#packsMini").onclick = pickPack;
 
   /* SUMMARY + WHATSAPP */
   function update() {
@@ -490,7 +502,7 @@ function startSite(savedData) {
       [t("sum.models"), models.join(", ") || "—"],
       [t("sum.location"), locName || "—"],
       [t("sum.format"), state.format ? t(FORMAT_KEY[state.format]) : "—"],
-      [t("sum.pack"), pack ? pack.name : "—"],
+      [t("sum.pack"), pack ? packName(pack) + (pack.mini ? ` (${money(pack.price)})` : "") : "—"],
     ];
     // option « égérie exclusive » (6 ou 12 mois)
     if ($("#optExclu").checked) {

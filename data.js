@@ -274,23 +274,29 @@ const PORTFOLIO = [
 /* ---------- PACKS (الأسعار — بدليهم) ---------- */
 const PACKS = [
   {
-    id: "sample", name: "Sample", price: "49", period: "une fois",
+    id: "sample", name: "Sample", price: "19", period: "une fois",
     desc: "Pour tester la qualité avant de s'engager.",
     features: ["3 photos HD", "1 mannequin", "1 location studio", "Livraison 48h"],
   },
   {
-    id: "standard", name: "Standard", price: "299", period: "/ mois",
+    id: "standard", name: "Standard", price: "99", period: "/ mois",
     desc: "Pour les boutiques qui publient chaque semaine.",
     features: ["20 photos HD", "2 vidéos courtes (10s)", "3 mannequins au choix", "Studios + 1 extérieur"],
   },
   {
-    id: "pro", name: "Pro", price: "599", period: "/ mois", featured: true,
+    id: "pro", name: "Pro", price: "199", period: "/ mois", featured: true,
     desc: "Le meilleur choix pour vendre sur Instagram & TikTok.",
     features: ["50 photos HD", "6 vidéos (jusqu'à 30s)", "Mannequins illimités", "Toutes les locations", "1 vidéo scénario"],
   },
   {
-    id: "ultra", name: "Ultra", price: "1,199", period: "/ mois",
+    id: "ultra", name: "Ultra", price: "399", period: "/ mois",
     desc: "Pour les marques qui veulent une vraie campagne.",
     features: ["Photos illimitées", "15 vidéos 4K", "Campagne complète", "Mannequin exclusif", "Priorité 24h"],
+  },
+  // petite case à part sous les packs (mini: true) : une vidéo d'essai à prix fixe
+  {
+    id: "trial", name: "Vidéo d'essai", price: "23", period: "une fois", mini: true,
+    desc: "Une vidéo courte (5 à 8 s) de votre produit porté, pour tester avant de vous engager.",
+    features: [],
   },
 ];

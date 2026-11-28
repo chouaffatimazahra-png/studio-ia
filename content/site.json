@@ -16,22 +16,27 @@
     {
       "id": "sample",
       "name": "Sample",
-      "price": "49"
+      "price": "19"
     },
     {
       "id": "standard",
       "name": "Standard",
-      "price": "299"
+      "price": "99"
     },
     {
       "id": "pro",
       "name": "Pro",
-      "price": "599"
+      "price": "199"
     },
     {
       "id": "ultra",
       "name": "Ultra",
-      "price": "1,199"
+      "price": "399"
+    },
+    {
+      "id": "trial",
+      "name": "Vidéo d'essai",
+      "price": "23"
     }
   ],
   "models": [
