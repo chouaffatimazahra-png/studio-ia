@@ -149,11 +149,11 @@ const MARQUEE = [
 
 /* ---------- LOCATIONS ---------- */
 // type: studio · interieur · produit · exterieur   — img: "" = bientôt (à générer, voir PROMPTS-HIGGSFIELD.md)
-const L = (n) => `assets/locations/loc-${String(n).padStart(2, "0")}.jpg`;
+const L = (n) => `assets/locations/loc-${String(n).padStart(2, "0")}.webp`;
 const LOCATIONS = [
   // ---------- Studios ----------
   { id: "l01", name: "Studio blanc lumineux",        type: "studio",    img: L(1) },
-  { id: "l64", name: "Studio blanc · arche",         type: "studio",    img: "assets/locations/studio-blanc.jpg" },
+  { id: "l64", name: "Studio blanc · arche",         type: "studio",    img: "assets/locations/studio-blanc.webp" },
   { id: "l02", name: "Studio crème",                 type: "studio",    img: L(2) },
   { id: "l03", name: "Fond papier beige",            type: "studio",    img: L(3) },
   { id: "l04", name: "Studio gris anthracite",       type: "studio",    img: L(4) },
@@ -190,21 +190,21 @@ const LOCATIONS = [
   { id: "l31", name: "Souk des cuivres",             type: "exterieur", img: L(31) },
   { id: "l33", name: "Jardin tropical",              type: "exterieur", img: L(33) },
   // ---------- Lieux réels (photos Unsplash, licence libre usage commercial) ----------
-  { id: "s01", name: "Casbah d'Alger",               type: "exterieur", img: "assets/locations/real-s01.jpg" },
-  { id: "s02", name: "Mansourah · Tlemcen",          type: "exterieur", img: "assets/locations/real-s02.jpg" },
-  { id: "s05", name: "Ponts de Constantine",         type: "exterieur", img: "assets/locations/real-s05.jpg" },
-  { id: "s06", name: "Ghardaïa · M'zab",             type: "exterieur", img: "assets/locations/real-s06.jpg" },
-  { id: "s07", name: "Ksar dans le Sahara",          type: "exterieur", img: "assets/locations/real-s07.jpg" },
-  { id: "s08", name: "Tombeau de la Chrétienne · Tipaza", type: "exterieur", img: "assets/locations/real-s08.jpg" },
-  { id: "s09", name: "Santa Cruz · Oran",            type: "exterieur", img: "assets/locations/real-s09.jpg" },
-  { id: "s10", name: "Paris · Tour Eiffel",          type: "exterieur", img: "assets/locations/real-s10.jpg" },
-  { id: "s11", name: "Istanbul · Bosphore",          type: "exterieur", img: "assets/locations/real-s11.jpg" },
-  { id: "s12", name: "Dubaï · Burj Khalifa",         type: "exterieur", img: "assets/locations/real-s12.jpg" },
-  { id: "a01", name: "Grande Poste · Alger",         type: "exterieur", img: "assets/locations/real-a01.jpg" },
-  { id: "a02", name: "Alger centre · rue haussmannienne", type: "exterieur", img: "assets/locations/real-a02.jpg" },
-  { id: "a03", name: "Alger centre · immeuble d'angle", type: "exterieur", img: "assets/locations/real-a03.jpg" },
-  { id: "a04", name: "Front de mer · arcades d'Alger", type: "exterieur", img: "assets/locations/real-a04.jpg" },
-  { id: "s04", name: "Jardin d'Essai · allée des dragonniers", type: "exterieur", img: "assets/locations/real-s04.jpg" },
+  { id: "s01", name: "Casbah d'Alger",               type: "exterieur", img: "assets/locations/real-s01.webp" },
+  { id: "s02", name: "Mansourah · Tlemcen",          type: "exterieur", img: "assets/locations/real-s02.webp" },
+  { id: "s05", name: "Ponts de Constantine",         type: "exterieur", img: "assets/locations/real-s05.webp" },
+  { id: "s06", name: "Ghardaïa · M'zab",             type: "exterieur", img: "assets/locations/real-s06.webp" },
+  { id: "s07", name: "Ksar dans le Sahara",          type: "exterieur", img: "assets/locations/real-s07.webp" },
+  { id: "s08", name: "Tombeau de la Chrétienne · Tipaza", type: "exterieur", img: "assets/locations/real-s08.webp" },
+  { id: "s09", name: "Santa Cruz · Oran",            type: "exterieur", img: "assets/locations/real-s09.webp" },
+  { id: "s10", name: "Paris · Tour Eiffel",          type: "exterieur", img: "assets/locations/real-s10.webp" },
+  { id: "s11", name: "Istanbul · Bosphore",          type: "exterieur", img: "assets/locations/real-s11.webp" },
+  { id: "s12", name: "Dubaï · Burj Khalifa",         type: "exterieur", img: "assets/locations/real-s12.webp" },
+  { id: "a01", name: "Grande Poste · Alger",         type: "exterieur", img: "assets/locations/real-a01.webp" },
+  { id: "a02", name: "Alger centre · rue haussmannienne", type: "exterieur", img: "assets/locations/real-a02.webp" },
+  { id: "a03", name: "Alger centre · immeuble d'angle", type: "exterieur", img: "assets/locations/real-a03.webp" },
+  { id: "a04", name: "Front de mer · arcades d'Alger", type: "exterieur", img: "assets/locations/real-a04.webp" },
+  { id: "s04", name: "Jardin d'Essai · allée des dragonniers", type: "exterieur", img: "assets/locations/real-s04.webp" },
   // ---------- Bientôt (prompts prêts dans PROMPTS-HIGGSFIELD.md) ----------
   { id: "s03", name: "Notre-Dame d'Afrique · Alger", type: "exterieur", img: "" },
   { id: "s13", name: "Jardin d'Essai · grande allée & bassin", type: "exterieur", img: "" },

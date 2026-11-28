@@ -828,295 +828,295 @@
       "id": "l01",
       "name": "Studio blanc lumineux",
       "type": "studio",
-      "img": "assets/locations/loc-01.jpg"
+      "img": "assets/locations/loc-01.webp"
     },
     {
       "id": "l64",
       "name": "Studio blanc · arche",
       "type": "studio",
-      "img": "assets/locations/studio-blanc.jpg"
+      "img": "assets/locations/studio-blanc.webp"
     },
     {
       "id": "l02",
       "name": "Studio crème",
       "type": "studio",
-      "img": "assets/locations/loc-02.jpg"
+      "img": "assets/locations/loc-02.webp"
     },
     {
       "id": "l03",
       "name": "Fond papier beige",
       "type": "studio",
-      "img": "assets/locations/loc-03.jpg"
+      "img": "assets/locations/loc-03.webp"
     },
     {
       "id": "l04",
       "name": "Studio gris anthracite",
       "type": "studio",
-      "img": "assets/locations/loc-04.jpg"
+      "img": "assets/locations/loc-04.webp"
     },
     {
       "id": "l05",
       "name": "Studio noir",
       "type": "studio",
-      "img": "assets/locations/loc-05.jpg"
+      "img": "assets/locations/loc-05.webp"
     },
     {
       "id": "l06",
       "name": "Fond vert (tous décors)",
       "type": "studio",
-      "img": "assets/locations/loc-06.jpg"
+      "img": "assets/locations/loc-06.webp"
     },
     {
       "id": "l07",
       "name": "Loft lumière du jour",
       "type": "studio",
-      "img": "assets/locations/loc-07.jpg"
+      "img": "assets/locations/loc-07.webp"
     },
     {
       "id": "l13",
       "name": "Atelier · table en bois",
       "type": "studio",
-      "img": "assets/locations/loc-13.jpg"
+      "img": "assets/locations/loc-13.webp"
     },
     {
       "id": "l19",
       "name": "Loft · miroir arche",
       "type": "studio",
-      "img": "assets/locations/loc-19.jpg"
+      "img": "assets/locations/loc-19.webp"
     },
     {
       "id": "l20",
       "name": "Loft · miroir noir",
       "type": "studio",
-      "img": "assets/locations/loc-20.jpg"
+      "img": "assets/locations/loc-20.webp"
     },
     {
       "id": "l14",
       "name": "Riad blanc · tapis berbère",
       "type": "interieur",
-      "img": "assets/locations/loc-14.jpg"
+      "img": "assets/locations/loc-14.webp"
     },
     {
       "id": "l15",
       "name": "Riad · zellige",
       "type": "interieur",
-      "img": "assets/locations/loc-15.jpg"
+      "img": "assets/locations/loc-15.webp"
     },
     {
       "id": "l16",
       "name": "Arcades · tapis rouge",
       "type": "interieur",
-      "img": "assets/locations/loc-16.jpg"
+      "img": "assets/locations/loc-16.webp"
     },
     {
       "id": "l17",
       "name": "Alcôve mauresque",
       "type": "interieur",
-      "img": "assets/locations/loc-17.jpg"
+      "img": "assets/locations/loc-17.webp"
     },
     {
       "id": "l18",
       "name": "Salon bohème",
       "type": "interieur",
-      "img": "assets/locations/loc-18.jpg"
+      "img": "assets/locations/loc-18.webp"
     },
     {
       "id": "l21",
       "name": "Appartement haussmannien",
       "type": "interieur",
-      "img": "assets/locations/loc-21.jpg"
+      "img": "assets/locations/loc-21.webp"
     },
     {
       "id": "l22",
       "name": "Salon noir & or",
       "type": "interieur",
-      "img": "assets/locations/loc-22.jpg"
+      "img": "assets/locations/loc-22.webp"
     },
     {
       "id": "l23",
       "name": "Arcades terracotta",
       "type": "interieur",
-      "img": "assets/locations/loc-23.jpg"
+      "img": "assets/locations/loc-23.webp"
     },
     {
       "id": "l24",
       "name": "Patio zellige",
       "type": "interieur",
-      "img": "assets/locations/loc-24.jpg"
+      "img": "assets/locations/loc-24.webp"
     },
     {
       "id": "l32",
       "name": "Escalier d'immeuble ancien",
       "type": "interieur",
-      "img": "assets/locations/loc-32.jpg"
+      "img": "assets/locations/loc-32.webp"
     },
     {
       "id": "l08",
       "name": "Podium beige",
       "type": "produit",
-      "img": "assets/locations/loc-08.jpg"
+      "img": "assets/locations/loc-08.webp"
     },
     {
       "id": "l09",
       "name": "Podium courbe",
       "type": "produit",
-      "img": "assets/locations/loc-09.jpg"
+      "img": "assets/locations/loc-09.webp"
     },
     {
       "id": "l10",
       "name": "Marbre noir · spot",
       "type": "produit",
-      "img": "assets/locations/loc-10.jpg"
+      "img": "assets/locations/loc-10.webp"
     },
     {
       "id": "l11",
       "name": "Marbre noir · fumée",
       "type": "produit",
-      "img": "assets/locations/loc-11.jpg"
+      "img": "assets/locations/loc-11.webp"
     },
     {
       "id": "l12",
       "name": "Marbre noir · mise en scène",
       "type": "produit",
-      "img": "assets/locations/loc-12.jpg"
+      "img": "assets/locations/loc-12.webp"
     },
     {
       "id": "l25",
       "name": "Ruelle méditerranéenne",
       "type": "exterieur",
-      "img": "assets/locations/loc-25.jpg"
+      "img": "assets/locations/loc-25.webp"
     },
     {
       "id": "l26",
       "name": "Escaliers de la médina",
       "type": "exterieur",
-      "img": "assets/locations/loc-26.jpg"
+      "img": "assets/locations/loc-26.webp"
     },
     {
       "id": "l27",
       "name": "Rue parisienne",
       "type": "exterieur",
-      "img": "assets/locations/loc-27.jpg"
+      "img": "assets/locations/loc-27.webp"
     },
     {
       "id": "l28",
       "name": "Front de mer · palmiers",
       "type": "exterieur",
-      "img": "assets/locations/loc-28.jpg"
+      "img": "assets/locations/loc-28.webp"
     },
     {
       "id": "l29",
       "name": "Dunes du Sahara",
       "type": "exterieur",
-      "img": "assets/locations/loc-29.jpg"
+      "img": "assets/locations/loc-29.webp"
     },
     {
       "id": "l30",
       "name": "Terrasse de café",
       "type": "exterieur",
-      "img": "assets/locations/loc-30.jpg"
+      "img": "assets/locations/loc-30.webp"
     },
     {
       "id": "l31",
       "name": "Souk des cuivres",
       "type": "exterieur",
-      "img": "assets/locations/loc-31.jpg"
+      "img": "assets/locations/loc-31.webp"
     },
     {
       "id": "l33",
       "name": "Jardin tropical",
       "type": "exterieur",
-      "img": "assets/locations/loc-33.jpg"
+      "img": "assets/locations/loc-33.webp"
     },
     {
       "id": "s01",
       "name": "Casbah d'Alger",
       "type": "exterieur",
-      "img": "assets/locations/real-s01.jpg"
+      "img": "assets/locations/real-s01.webp"
     },
     {
       "id": "s02",
       "name": "Mansourah · Tlemcen",
       "type": "exterieur",
-      "img": "assets/locations/real-s02.jpg"
+      "img": "assets/locations/real-s02.webp"
     },
     {
       "id": "s05",
       "name": "Ponts de Constantine",
       "type": "exterieur",
-      "img": "assets/locations/real-s05.jpg"
+      "img": "assets/locations/real-s05.webp"
     },
     {
       "id": "s06",
       "name": "Ghardaïa · M'zab",
       "type": "exterieur",
-      "img": "assets/locations/real-s06.jpg"
+      "img": "assets/locations/real-s06.webp"
     },
     {
       "id": "s07",
       "name": "Ksar dans le Sahara",
       "type": "exterieur",
-      "img": "assets/locations/real-s07.jpg"
+      "img": "assets/locations/real-s07.webp"
     },
     {
       "id": "s08",
       "name": "Tombeau de la Chrétienne · Tipaza",
       "type": "exterieur",
-      "img": "assets/locations/real-s08.jpg"
+      "img": "assets/locations/real-s08.webp"
     },
     {
       "id": "s09",
       "name": "Santa Cruz · Oran",
       "type": "exterieur",
-      "img": "assets/locations/real-s09.jpg"
+      "img": "assets/locations/real-s09.webp"
     },
     {
       "id": "s10",
       "name": "Paris · Tour Eiffel",
       "type": "exterieur",
-      "img": "assets/locations/real-s10.jpg"
+      "img": "assets/locations/real-s10.webp"
     },
     {
       "id": "s11",
       "name": "Istanbul · Bosphore",
       "type": "exterieur",
-      "img": "assets/locations/real-s11.jpg"
+      "img": "assets/locations/real-s11.webp"
     },
     {
       "id": "s12",
       "name": "Dubaï · Burj Khalifa",
       "type": "exterieur",
-      "img": "assets/locations/real-s12.jpg"
+      "img": "assets/locations/real-s12.webp"
     },
     {
       "id": "a01",
       "name": "Grande Poste · Alger",
       "type": "exterieur",
-      "img": "assets/locations/real-a01.jpg"
+      "img": "assets/locations/real-a01.webp"
     },
     {
       "id": "a02",
       "name": "Alger centre · rue haussmannienne",
       "type": "exterieur",
-      "img": "assets/locations/real-a02.jpg"
+      "img": "assets/locations/real-a02.webp"
     },
     {
       "id": "a03",
       "name": "Alger centre · immeuble d'angle",
       "type": "exterieur",
-      "img": "assets/locations/real-a03.jpg"
+      "img": "assets/locations/real-a03.webp"
     },
     {
       "id": "a04",
       "name": "Front de mer · arcades d'Alger",
       "type": "exterieur",
-      "img": "assets/locations/real-a04.jpg"
+      "img": "assets/locations/real-a04.webp"
     },
     {
       "id": "s04",
       "name": "Jardin d'Essai · allée des dragonniers",
       "type": "exterieur",
-      "img": "assets/locations/real-s04.jpg"
+      "img": "assets/locations/real-s04.webp"
     },
     {
       "id": "s03",

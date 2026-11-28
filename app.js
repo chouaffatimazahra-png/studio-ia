@@ -2,6 +2,61 @@
 /* Où sont les données modifiées par Zahra ?
    - sur claude.ai : dans la page (<script id="site-data">)
    - sur GitHub Pages : dans content/site.json (modifié avec Pages CMS) */
+/* VIDÉO D’ACCUEIL : lancée tout de suite, sans attendre content/site.json (elle vient de data.js)
+   → sur une connexion lente, l’accueil s’affiche ~5 s plus tôt. Un fichier ou une liste jouée à la suite, en boucle, avec fondu. */
+const isPhone = matchMedia("(max-width: 700px)").matches;
+(function startHero() {
+  const bg = document.getElementById("heroBg");
+  if (!bg || typeof SITE === "undefined") return;
+  const phoneClips = isPhone && SITE.heroVideoMobile && SITE.heroVideoMobile.length;
+  const pick = phoneClips ? SITE.heroVideoMobile : SITE.heroVideo;
+  // économiseur de données / réseau 2G : pas de vidéo, seulement l'image (poster)
+  const conn = navigator.connection || {};
+  const lowData = conn.saveData || /(^|-)2g$/.test(conn.effectiveType || "");
+  const clips = [].concat(pick || []).filter(Boolean).slice(0, lowData ? 1 : 9);
+  if (clips.length) {
+    bg.classList.add("has-video");
+    bg.insertAdjacentHTML("beforeend", '<div class="hero-film"></div>');
+    // téléphones (iPhone surtout) : il faut les ATTRIBUTS muted + playsinline, sinon la vidéo reste noire
+    const posters = [].concat((phoneClips ? SITE.heroPosterMobile : SITE.heroPoster) || []);
+    const players = [0, 1].map((k) => {
+      const v = document.createElement("video");
+      v.muted = true; v.defaultMuted = true; v.playsInline = true; v.autoplay = true;
+      v.preload = k === 0 ? "auto" : "none"; // le 2e clip ne se télécharge qu'une fois le 1er en route
+      ["muted", "playsinline", "webkit-playsinline", "autoplay"].forEach((a) => v.setAttribute(a, ""));
+      bg.appendChild(v);
+      return v;
+    });
+    const setClip = (v, i) => { if (posters[i]) v.poster = posters[i]; if (!lowData) v.src = clips[i]; };
+    // si le navigateur bloque la lecture automatique : on relance au premier toucher de l'écran
+    const kick = () => { players.forEach((p) => p.classList.contains("on") && p.play().catch(() => {})); };
+    ["touchstart", "click", "scroll"].forEach((ev) => addEventListener(ev, kick, { once: true, passive: true }));
+    let idx = 0, cur = 0;
+    const show = (v) => { players.forEach((p) => p.classList.toggle("on", p === v)); };
+    setClip(players[0], 0);
+    players[0].play().catch(() => {});
+    show(players[0]);
+    // l'image d'accueil (CSS) s'efface quand la vidéo joue vraiment
+    players[0].addEventListener("playing", () => bg.classList.add("vid-on"), { once: true });
+    if (clips.length === 1) players[0].loop = true;
+    else {
+      // 2e clip : préparé seulement quand le 1er joue déjà (la page s'affiche d'abord)
+      players[0].addEventListener("playing", () => setTimeout(() => { if (!players[1].getAttribute("src")) { setClip(players[1], 1); players[1].preload = "auto"; players[1].load(); } }, 1200), { once: true });
+      players.forEach((p) => p.addEventListener("ended", () => {
+        if (p !== players[cur]) return;
+        idx = (idx + 1) % clips.length;
+        const next = players[1 - cur];
+        next.currentTime = 0;
+        next.play().catch(() => {});
+        show(next);
+        cur = 1 - cur;
+        // même clip qu'avant (cas de 2 clips) : on ne le recharge pas → pas de nouveau téléchargement à chaque boucle
+        setTimeout(() => { const k = (idx + 1) % clips.length; if (p.getAttribute("src") !== clips[k]) { setClip(p, k); p.load(); } }, 900);
+      }));
+    }
+  }
+})();
+
 (function loadSiteData() {
   let embedded = null;
   try { const el = document.getElementById("site-data"); embedded = el ? JSON.parse(el.textContent || "null") : null; } catch (_) {}
@@ -53,7 +108,7 @@ function startSite(savedData) {
         <span class="spin-hint">↔ 360°</span>
       </div>`;
     }
-    if (item.video) return `<video class="lazy-vid" data-src="${item.video}"${item.poster ? ` poster="${item.poster}"` : ""} muted loop playsinline preload="none"></video>`;
+    if (item.video) return `<video class="lazy-vid" data-src="${item.video}"${item.poster ? ` data-poster="${item.poster}"` : ""} muted loop playsinline preload="none"></video>`;
     if (item.img) return `<img src="${item.img}" alt="${esc(item.name || item.title)}" loading="lazy"${item.pos ? ` style="object-position:${item.pos}"` : ""}>`;
     const name = item.name || item.title || "";
     return `<div class="ph" style="--h:${hueOf(name)}"><span class="ph-mono">${name.charAt(0)}</span><span class="ph-label">${label}</span></div>`;
@@ -62,55 +117,6 @@ function startSite(savedData) {
   /* brand */
   document.querySelectorAll("[data-brand]").forEach((el) => (el.textContent = SITE.brand));
   $("#year").textContent = new Date().getFullYear();
-
-  /* hero video: un fichier ou une liste jouée à la suite, en boucle, avec fondu */
-  const isPhone = matchMedia("(max-width: 700px)").matches;
-  const phoneClips = isPhone && SITE.heroVideoMobile && SITE.heroVideoMobile.length;
-  const pick = phoneClips ? SITE.heroVideoMobile : SITE.heroVideo;
-  // économiseur de données / réseau 2G : pas de vidéo, seulement l'image (poster)
-  const conn = navigator.connection || {};
-  const lowData = conn.saveData || /(^|-)2g$/.test(conn.effectiveType || "");
-  const clips = [].concat(pick || []).filter(Boolean).slice(0, lowData ? 1 : 9);
-  if (clips.length) {
-    const bg = $("#heroBg");
-    bg.classList.add("has-video");
-    bg.insertAdjacentHTML("beforeend", '<div class="hero-film"></div>');
-    // téléphones (iPhone surtout) : il faut les ATTRIBUTS muted + playsinline, sinon la vidéo reste noire
-    const posters = [].concat((phoneClips ? SITE.heroPosterMobile : SITE.heroPoster) || []);
-    const players = [0, 1].map((k) => {
-      const v = document.createElement("video");
-      v.muted = true; v.defaultMuted = true; v.playsInline = true; v.autoplay = true;
-      v.preload = k === 0 ? "auto" : "none"; // le 2e clip ne se télécharge qu'une fois le 1er en route
-      ["muted", "playsinline", "webkit-playsinline", "autoplay"].forEach((a) => v.setAttribute(a, ""));
-      bg.appendChild(v);
-      return v;
-    });
-    const setClip = (v, i) => { if (posters[i]) v.poster = posters[i]; if (!lowData) v.src = clips[i]; };
-    // si le navigateur bloque la lecture automatique : on relance au premier toucher de l'écran
-    const kick = () => { players.forEach((p) => p.classList.contains("on") && p.play().catch(() => {})); };
-    ["touchstart", "click", "scroll"].forEach((ev) => addEventListener(ev, kick, { once: true, passive: true }));
-    let idx = 0, cur = 0;
-    const show = (v) => { players.forEach((p) => p.classList.toggle("on", p === v)); };
-    setClip(players[0], 0);
-    players[0].play().catch(() => {});
-    show(players[0]);
-    if (clips.length === 1) players[0].loop = true;
-    else {
-      // 2e clip : préparé seulement quand le 1er joue déjà (la page s'affiche d'abord)
-      players[0].addEventListener("playing", () => setTimeout(() => { if (!players[1].getAttribute("src")) { setClip(players[1], 1); players[1].preload = "auto"; players[1].load(); } }, 1200), { once: true });
-      players.forEach((p) => p.addEventListener("ended", () => {
-        if (p !== players[cur]) return;
-        idx = (idx + 1) % clips.length;
-        const next = players[1 - cur];
-        next.currentTime = 0;
-        next.play().catch(() => {});
-        show(next);
-        cur = 1 - cur;
-        // même clip qu'avant (cas de 2 clips) : on ne le recharge pas → pas de nouveau téléchargement à chaque boucle
-        setTimeout(() => { const k = (idx + 1) % clips.length; if (p.getAttribute("src") !== clips[k]) { setClip(p, k); p.load(); } }, 900);
-      }));
-    }
-  }
 
   /* rotating word (rebuilt when the language changes) */
   const rot = $("#rotator");
@@ -157,7 +163,15 @@ function startSite(savedData) {
     if (e.isIntersecting) { if (!v.getAttribute("src")) v.src = v.dataset.src; v.play().catch(() => {}); }
     else if (!v.paused) v.pause();
   }), { rootMargin: "200px" });
-  function initVideos(root) { (root || document).querySelectorAll("video.lazy-vid").forEach((v) => lazyVid.observe(v)); }
+  // affiches des vidéos (portfolio, lieux) : chargées quand la rangée approche de l'écran, pas au démarrage
+  const showPosters = (box) => box.querySelectorAll("video[data-poster]").forEach((v) => { v.poster = v.dataset.poster; v.removeAttribute("data-poster"); });
+  const posterIO = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { posterIO.unobserve(e.target); showPosters(e.target); }
+  }), { rootMargin: "900px 0px" });
+  function initVideos(root) {
+    (root || document).querySelectorAll("video.lazy-vid").forEach((v) => lazyVid.observe(v));
+    if (root) posterIO.observe(root); else showPosters(document);
+  }
 
   function initSpins(root) {
     root.querySelectorAll(".spin").forEach((sp) => {

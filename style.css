@@ -70,6 +70,10 @@ img, video { display: block; width: 100%; height: 100%; object-fit: cover; }
   overflow: hidden;
 }
 .hero-bg { position: absolute; inset: 0; z-index: -1; }
+/* image d'accueil affichée dès le 1er instant (avant la vidéo) : l'écran n'est jamais vide, même avec une connexion lente */
+.hero-bg { background: #0c0b0a url("assets/hero-frames/shot1-studio-dark.webp") 85% center / cover no-repeat; }
+.hero-bg.vid-on { background-image: none; }
+@media (max-width: 700px) { .hero-bg:not(.vid-on) { background-image: url("assets/hero-frames/hero-mobile-1-studio.webp"); background-position: center; } }
 .hero-bg video { position: absolute; inset: 0; opacity: 0; transition: opacity .8s ease; object-position: 85% center; }
 .hero-bg video.on { opacity: .9; }
 /* avec vidéo : on garde le texte lisible (ombre à gauche + en bas) */
