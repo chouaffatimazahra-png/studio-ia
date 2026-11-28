@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>STUDIO·IA — Votre studio photo, sans studio</title>
-  <meta name="description" content="Photos et vidéos publicitaires générées par IA pour la mode, les bijoux et vos produits. Mannequins, studios et locations — sans shooting." />
+  <meta name="description" content="Studio de production publicitaire par IA pour les marques du monde entier : photos et vidéos réalistes pour la mode, les bijoux et vos produits. Mannequins, studios et lieux — sans shooting. AI ad production studio · استوديو إنتاج إعلاني بالذكاء الاصطناعي." />
   <meta name="theme-color" content="#0c0b0a" />
   <meta property="og:title" content="STUDIO·IA — Votre studio photo, sans studio" />
-  <meta property="og:description" content="Mannequins réalistes, studios et décors — photos et vidéos publicitaires par IA pour la mode, les bijoux et vos produits. Algérie." />
+  <meta property="og:description" content="Mannequins réalistes, studios et décors du monde entier — photos et vidéos publicitaires par IA pour la mode, les bijoux et vos produits. Aperçu gratuit avant de payer." />
   <meta property="og:image" content="https://chouaffatimazahra-png.github.io/studio-ia/assets/og-cover.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -16,6 +16,8 @@
   <meta property="og:url" content="https://chouaffatimazahra-png.github.io/studio-ia/" />
   <meta property="og:site_name" content="STUDIO·IA" />
   <meta property="og:locale" content="fr_FR" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="ar_AR" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="STUDIO·IA — Votre studio photo, sans studio" />
   <meta name="twitter:image" content="https://chouaffatimazahra-png.github.io/studio-ia/assets/og-cover.jpg" />
@@ -24,7 +26,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600&family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=20261128b" />
+  <!-- téléphone : la 1re image du film d’accueil arrive tout de suite -->
+  <link rel="preload" as="image" href="assets/hero-frames/hero-mobile-1-studio.webp" media="(max-width: 700px)" />
+  <link rel="preload" as="image" href="assets/hero-frames/shot1-studio-dark.webp" media="(min-width: 701px)" />
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
@@ -51,7 +56,7 @@
   <section class="hero" id="top">
     <div class="hero-bg" id="heroBg"></div>
     <div class="hero-inner">
-      <p class="eyebrow reveal" data-i18n="hero.eyebrow">Production publicitaire par IA · Algérie</p>
+      <p class="eyebrow reveal" data-i18n="hero.eyebrow">Production publicitaire par IA · International</p>
       <h1 class="hero-title reveal">
         <span data-i18n="hero.sans">Sans</span> <span class="rotator" id="rotator"><span>studio.</span></span><br />
         <em data-i18n="hero.tagline">Juste des images qui vendent.</em>
@@ -92,28 +97,28 @@
     </div>
     <div class="univers">
       <a href="#casting" class="u-card reveal">
-        <img class="u-obj" src="assets/univers/obj-trad.png" alt="" loading="lazy">
+        <img class="u-obj" src="assets/univers/obj-trad.webp" alt="" width="326" height="640" loading="lazy" decoding="async">
         <span class="u-num">01</span>
         <h3 data-i18n="u.trad.t">Mode traditionnelle</h3>
-        <p data-i18n="u.trad.d">Karakou, caftan, chedda, kabyle… portés par le mannequin de votre choix.</p>
+        <p data-i18n="u.trad.d">Caftan, karakou, abaya, jalabiya… portés par le mannequin de votre choix.</p>
         <span class="u-arrow">→</span>
       </a>
       <a href="#casting" class="u-card reveal">
-        <img class="u-obj" src="assets/univers/obj-moderne.png" alt="" loading="lazy">
+        <img class="u-obj" src="assets/univers/obj-moderne.webp" alt="" width="544" height="640" loading="lazy" decoding="async">
         <span class="u-num">02</span>
         <h3 data-i18n="u.mod.t">Mode moderne</h3>
         <p data-i18n="u.mod.d">Prêt-à-porter, streetwear, chaussures et sacs.</p>
         <span class="u-arrow">→</span>
       </a>
       <a href="#portfolio" class="u-card reveal">
-        <img class="u-obj" src="assets/univers/obj-bijoux.png" alt="" loading="lazy">
+        <img class="u-obj" src="assets/univers/obj-bijoux.webp" alt="" width="448" height="640" loading="lazy" decoding="async">
         <span class="u-num">03</span>
         <h3 data-i18n="u.bij.t">Bijoux</h3>
         <p data-i18n="u.bij.d">Bagues, colliers, parures. Gros plans et mises en scène luxe.</p>
         <span class="u-arrow">→</span>
       </a>
       <a href="#produits" class="u-card reveal">
-        <img class="u-obj" src="assets/univers/obj-produit.png" alt="" loading="lazy">
+        <img class="u-obj" src="assets/univers/obj-produit.webp" alt="" width="460" height="640" loading="lazy" decoding="async">
         <span class="u-num">04</span>
         <h3 data-i18n="u.prod.t">Produits</h3>
         <p data-i18n="u.prod.d">Cosmétiques, parfums, déco. Vidéo scénarisée ou pub classique.</p>
@@ -252,6 +257,7 @@
     </div>
     <div class="packs" id="packsGrid"></div>
     <p class="packs-note reveal" data-i18n-html="packs.note">Dans tous les packs : <b>garantie fidélité</b>, <b>aperçu gratuit</b> avant paiement, tous les formats (9:16, 4:5, 1:1, fond blanc) et droits commerciaux. <b>Égérie exclusive</b> en option.</p>
+    <p class="packs-dz reveal" data-i18n="packs.dz">🇩🇿 En Algérie : tarifs en dinars sur WhatsApp.</p>
   </section>
 
   <!-- COMMANDE -->
@@ -330,10 +336,10 @@
 
   <!-- données modifiées depuis la lettre de contrôle (null = valeurs de data.js) -->
   <script id="site-data" type="application/json">null</script>
-  <script src="data.js"></script>
-  <script src="i18n.js"></script>
-  <script src="terms.js"></script>
-  <script src="app.js"></script>
-  <script src="admin.js"></script>
+  <script src="data.js?v=20261128b"></script>
+  <script src="i18n.js?v=20261128b"></script>
+  <script src="terms.js?v=20261128b"></script>
+  <script src="app.js?v=20261128b"></script>
+  <script src="admin.js?v=20261128b"></script>
 </body>
 </html>

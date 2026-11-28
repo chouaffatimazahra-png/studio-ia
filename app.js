@@ -6,10 +6,14 @@
   let embedded = null;
   try { const el = document.getElementById("site-data"); embedded = el ? JSON.parse(el.textContent || "null") : null; } catch (_) {}
   if (embedded) return startSite(embedded);
-  fetch("content/site.json", { cache: "no-cache" })
-    .then((r) => (r.ok ? r.json() : null))
-    .then((j) => startSite(j && j.models ? j : null))
-    .catch(() => startSite(null));
+  // connexion faible (téléphone) : on réessaie une fois ; au pire, data.js (tenu à jour avec site.json) prend le relais
+  let started = false;
+  const go = (j) => { if (started) return; started = true; startSite(j && j.models ? j : null); };
+  const get = (cache) => fetch("content/site.json", { cache }).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
+  get("no-cache")
+    .catch(() => new Promise((ok) => setTimeout(ok, 1500)).then(() => get("reload")))
+    .then(go, () => go(null));
+  setTimeout(() => go(null), 10000);
 })();
 
 function startSite(savedData) {
@@ -27,10 +31,10 @@ function startSite(savedData) {
       models: MODELS, locations: LOCATIONS, portfolio: PORTFOLIO, portfolioView: "all",
     };
     window.SITE_FULL = JSON.parse(JSON.stringify(full));
-    if (!saved) return;
+    const visible = (arr) => (arr || []).filter((x) => !x.hidden);
+    if (!saved) { [MODELS, LOCATIONS, PORTFOLIO].forEach((arr) => arr.splice(0, arr.length, ...visible(arr))); return; }
     Object.assign(SITE, saved.site || {});
     (saved.packs || []).forEach((sp) => { const p = PACKS.find((x) => x.id === sp.id); if (p) p.price = sp.price || "—"; });
-    const visible = (arr) => (arr || []).filter((x) => !x.hidden);
     MODELS.splice(0, MODELS.length, ...visible(saved.models));
     LOCATIONS.splice(0, LOCATIONS.length, ...visible(saved.locations));
     PORTFOLIO.splice(0, PORTFOLIO.length, ...visible(saved.portfolio));
@@ -60,22 +64,28 @@ function startSite(savedData) {
   $("#year").textContent = new Date().getFullYear();
 
   /* hero video: un fichier ou une liste jouée à la suite, en boucle, avec fondu */
-  const pick = (matchMedia("(max-width: 700px)").matches && SITE.heroVideoMobile && SITE.heroVideoMobile.length) ? SITE.heroVideoMobile : SITE.heroVideo;
-  const clips = [].concat(pick || []).filter(Boolean);
+  const isPhone = matchMedia("(max-width: 700px)").matches;
+  const phoneClips = isPhone && SITE.heroVideoMobile && SITE.heroVideoMobile.length;
+  const pick = phoneClips ? SITE.heroVideoMobile : SITE.heroVideo;
+  // économiseur de données / réseau 2G : pas de vidéo, seulement l'image (poster)
+  const conn = navigator.connection || {};
+  const lowData = conn.saveData || /(^|-)2g$/.test(conn.effectiveType || "");
+  const clips = [].concat(pick || []).filter(Boolean).slice(0, lowData ? 1 : 9);
   if (clips.length) {
     const bg = $("#heroBg");
     bg.classList.add("has-video");
     bg.insertAdjacentHTML("beforeend", '<div class="hero-film"></div>');
     // téléphones (iPhone surtout) : il faut les ATTRIBUTS muted + playsinline, sinon la vidéo reste noire
-    const posters = [].concat(SITE.heroPoster || []);
-    const players = [0, 1].map(() => {
+    const posters = [].concat((phoneClips ? SITE.heroPosterMobile : SITE.heroPoster) || []);
+    const players = [0, 1].map((k) => {
       const v = document.createElement("video");
-      v.muted = true; v.defaultMuted = true; v.playsInline = true; v.autoplay = true; v.preload = "auto";
+      v.muted = true; v.defaultMuted = true; v.playsInline = true; v.autoplay = true;
+      v.preload = k === 0 ? "auto" : "none"; // le 2e clip ne se télécharge qu'une fois le 1er en route
       ["muted", "playsinline", "webkit-playsinline", "autoplay"].forEach((a) => v.setAttribute(a, ""));
       bg.appendChild(v);
       return v;
     });
-    const setClip = (v, i) => { if (posters[i]) v.poster = posters[i]; v.src = clips[i]; };
+    const setClip = (v, i) => { if (posters[i]) v.poster = posters[i]; if (!lowData) v.src = clips[i]; };
     // si le navigateur bloque la lecture automatique : on relance au premier toucher de l'écran
     const kick = () => { players.forEach((p) => p.classList.contains("on") && p.play().catch(() => {})); };
     ["touchstart", "click", "scroll"].forEach((ev) => addEventListener(ev, kick, { once: true, passive: true }));
@@ -86,7 +96,8 @@ function startSite(savedData) {
     show(players[0]);
     if (clips.length === 1) players[0].loop = true;
     else {
-      setClip(players[1], 1);
+      // 2e clip : préparé seulement quand le 1er joue déjà (la page s'affiche d'abord)
+      players[0].addEventListener("playing", () => setTimeout(() => { if (!players[1].getAttribute("src")) { setClip(players[1], 1); players[1].preload = "auto"; players[1].load(); } }, 1200), { once: true });
       players.forEach((p) => p.addEventListener("ended", () => {
         if (p !== players[cur]) return;
         idx = (idx + 1) % clips.length;
@@ -95,7 +106,8 @@ function startSite(savedData) {
         next.play().catch(() => {});
         show(next);
         cur = 1 - cur;
-        setTimeout(() => { setClip(p, (idx + 1) % clips.length); p.load(); }, 900);
+        // même clip qu'avant (cas de 2 clips) : on ne le recharge pas → pas de nouveau téléchargement à chaque boucle
+        setTimeout(() => { const k = (idx + 1) % clips.length; if (p.getAttribute("src") !== clips[k]) { setClip(p, k); p.load(); } }, 900);
       }));
     }
   }
@@ -179,7 +191,8 @@ function startSite(savedData) {
 
   /* MARQUEE (vrais mannequins "en l'air") */
   function renderMarquee() {
-    const realModels = MODELS.filter((m) => m.sheet && m.hero !== false);
+    // téléphone : 10 mannequins suffisent (moins de données à télécharger)
+    const realModels = MODELS.filter((m) => m.sheet && m.hero !== false).slice(0, isPhone ? 10 : 99);
     const mq = realModels.length >= 6
       ? realModels.concat(realModels).map((m) => media(m, `${m.name} · ${m.size}`)).join("")
       : (typeof MARQUEE !== "undefined" && MARQUEE.length)
@@ -271,8 +284,9 @@ function startSite(savedData) {
   document.querySelectorAll(".row").forEach((row) => row.addEventListener("scroll", () => updateRowNav(row), { passive: true }));
   addEventListener("resize", () => document.querySelectorAll(".row").forEach(updateRowNav));
 
-  /* UNIVERS : l'objet flotte et s'incline vers la souris (3D) */
-  document.querySelectorAll(".u-card").forEach((card) => {
+  /* UNIVERS : l'objet flotte et s'incline vers la souris (3D) — seulement avec une vraie souris
+     (au doigt, l'inclinaison restait bloquée et l'objet sortait de sa place) */
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches) document.querySelectorAll(".u-card").forEach((card) => {
     const obj = card.querySelector(".u-obj"); if (!obj) return;
     card.addEventListener("pointermove", (e) => {
       const r = card.getBoundingClientRect();
@@ -425,6 +439,8 @@ function startSite(savedData) {
   }, { passive: true });
 
   /* PACKS */
+  // « 299 » + monnaie → « $299 » (USD), « 290 € » (EUR), sinon « 24 900 » (DA : la monnaie s'affiche à côté)
+  const money = (v) => { const c = String(SITE.currency || "").toUpperCase(); return c === "USD" || c === "$" ? `$${esc(v)}` : c === "EUR" || c === "€" ? `${esc(v)} €` : esc(v); };
   function renderPacks() {
     $("#packsGrid").innerHTML = PACKS.map((p) => {
       const feats = t(`pack.${p.id}.f`);
@@ -433,7 +449,7 @@ function startSite(savedData) {
         ${p.featured ? `<span class="badge">${t("packs.popular")}</span>` : ""}
         <h3>${p.name}</h3>
         <div class="price">${p.price && p.price !== "—"
-          ? `${p.price} <small>${SITE.currency} ${t(p.period === "une fois" ? "period.once" : "period.month")}</small>`
+          ? `<small class="from">${t("packs.from")}</small>${money(p.price)} <small>${p.period === "une fois" ? `${esc(SITE.currency || "")} · ${t("period.once")}` : `${esc(SITE.currency || "")} ${t("period.month")}`}</small>`
           : `<span class="quote">${t("packs.quote")}</span>`}</div>
         <p class="desc">${t(`pack.${p.id}.desc`)}</p>
         <ul>${(Array.isArray(feats) ? feats : p.features).map((f) => `<li>${f}</li>`).join("")}</ul>

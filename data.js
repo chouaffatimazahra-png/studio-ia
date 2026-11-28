@@ -10,11 +10,12 @@ const SITE = {
   whatsapp: "213667526459",            // 0667 52 64 59 (بالصيغة الدولية بلا +)
   email: "magicseedsai@gmail.com",        // ← الإيميل تاعك
   // فيديو واحد "assets/hero.mp4" ولا بزاف بالترتيب ["a.mp4", "b.mp4"]  (16:9)
-  heroVideo: ["assets/videos/hero-1-studio.mp4", "assets/videos/hero-2-mannequin.mp4"],
-  heroVideoMobile: ["assets/videos/hero-mobile-1-studio.mp4", "assets/videos/hero-mobile-2-mannequin.mp4"], // 9:16 (téléphone)
+  heroVideo: ["assets/videos/hero-1-studio-lite.mp4", "assets/videos/hero-2-mannequin-lite.mp4"],
+  heroVideoMobile: ["assets/videos/hero-mobile-1-studio-lite.mp4", "assets/videos/hero-mobile-2-mannequin-lite.mp4"], // 9:16 (téléphone)
   // image affichée pendant le chargement de chaque vidéo (même ordre) → jamais d'écran noir
   heroPoster: ["assets/hero-frames/shot1-studio-dark.webp", "assets/hero-frames/shot3-portrait-bijoux.webp"],
-  currency: "DA",
+  heroPosterMobile: ["assets/hero-frames/hero-mobile-1-studio.webp", "assets/hero-frames/hero-mobile-2-mannequin.webp"],
+  currency: "USD",                     // prix internationaux ; Algérie = devis en dinars sur WhatsApp
   owner: "",                           // ← الاسم الكامل (يبان لتحت فالموقع) — يتبدل من لوحة التحكم
   social: { instagram: "", tiktok: "", facebook: "", linkedin: "", higgsfield: "" }, // روابط https://…
 };
@@ -39,31 +40,33 @@ const SIZES = ["XS", "S", "M", "L", "XL", "XXL"];
 //   oNN = الشوتينغ الأول (4 وجهات، كحل) · nNN = الشوتينغ الثاني (قدام + ورا، أبيض/رمادي)
 //   الوجوه فـ assets/models/final/faces/ — بدلي الأسماء والسايز كيما تحبي
 const P = (n) => String(n).padStart(2, "0");
-const O = (n) => ({ sheet: `assets/models/final/o${P(n)}.png`, face: `assets/models/final/faces/o${P(n)}.jpg`, frames: 4 });
-const N = (n) => ({ sheet: `assets/models/final/n${P(n)}.png`, face: `assets/models/final/faces/n${P(n)}.jpg`, frames: 2, hero: false });
+const O = (n) => ({ sheet: `assets/models/final/o${P(n)}.webp`, face: `assets/models/final/faces/o${P(n)}.jpg`, frames: 4 });
+const N = (n) => ({ sheet: `assets/models/final/n${P(n)}.webp`, face: `assets/models/final/faces/n${P(n)}.jpg`, frames: 2, hero: false });
 const MODELS = [
   // ---------- Femmes ----------
-  { id: "o07", name: "Rania",     cat: "femmes",  size: "XS",  ...O(7) },
-  { id: "n02", name: "Lilia",     cat: "femmes",  size: "XS",  ...N(2) },
+  // n02 (Lilia) : reste de cheveux / fond à gauche de la vue de face → caché, à refaire
   // n06 (Dounia) : morceau de main du gros plan collé à l'image de face → à retoucher
+  // n60, n61, n63 : t-shirt blanc effacé avec le fond → à refaire / retoucher
+  { id: "o07", name: "Rania",     cat: "femmes",  size: "XS",  ...O(7) },
   { id: "o03", name: "Lina",      cat: "femmes",  size: "S",   ...O(3) },
   { id: "o21", name: "Yasmine",   cat: "femmes",  size: "S",   ...O(21) },
   { id: "o23", name: "Imane",     cat: "femmes",  size: "S",   ...O(23) },
   { id: "o04", name: "Kenza",     cat: "femmes",  size: "S",   ...O(4) },
+  { id: "o22", name: "Meriem",    cat: "femmes",  size: "M",   ...O(22) },
+  { id: "o24", name: "Selma",     cat: "femmes",  size: "M",   ...O(24) },
+  { id: "o05", name: "Sarah",     cat: "femmes",  size: "M",   ...O(5) },
+  { id: "o06", name: "Amel",      cat: "femmes",  size: "L",   ...O(6) },
+  { id: "o02", name: "Nadia",     cat: "femmes",  size: "XL",  ...O(2) },
+  { id: "o01", name: "Samira",    cat: "femmes",  size: "XXL", ...O(1) },
   { id: "n01", name: "Amina",     cat: "femmes",  size: "S",   ...N(1) },
   { id: "n05", name: "Asma",      cat: "femmes",  size: "S",   ...N(5) },
   { id: "n53", name: "Feriel",    cat: "femmes",  size: "S",   ...N(53) },
   { id: "n54", name: "Ikram",     cat: "femmes",  size: "S",   ...N(54) },
   { id: "n59", name: "Nesrine",   cat: "femmes",  size: "S",   ...N(59) },
-  // n60, n61, n63 : t-shirt blanc effacé avec le fond → à refaire / retoucher
-  { id: "o22", name: "Meriem",    cat: "femmes",  size: "M",   ...O(22) },
-  { id: "o24", name: "Selma",     cat: "femmes",  size: "M",   ...O(24) },
-  { id: "o05", name: "Sarah",     cat: "femmes",  size: "M",   ...O(5) },
   { id: "n07", name: "Sabrina",   cat: "femmes",  size: "M",   ...N(7) },
   { id: "n44", name: "Chahrazed", cat: "femmes",  size: "M",   ...N(44) },
   { id: "n47", name: "Houda",     cat: "femmes",  size: "M",   ...N(47) },
   { id: "n55", name: "Leila",     cat: "femmes",  size: "M",   ...N(55) },
-  { id: "o06", name: "Amel",      cat: "femmes",  size: "L",   ...O(6) },
   { id: "n03", name: "Hania",     cat: "femmes",  size: "L",   ...N(3) },
   { id: "n48", name: "Wafa",      cat: "femmes",  size: "L",   ...N(48) },
   { id: "n49", name: "Assia",     cat: "femmes",  size: "L",   ...N(49) },
@@ -72,24 +75,23 @@ const MODELS = [
   { id: "n56", name: "Zineb",     cat: "femmes",  size: "L",   ...N(56) },
   { id: "n57", name: "Khadidja",  cat: "femmes",  size: "L",   ...N(57) },
   { id: "n58", name: "Manel",     cat: "femmes",  size: "L",   ...N(58) },
-  { id: "o02", name: "Nadia",     cat: "femmes",  size: "XL",  ...O(2) },
   { id: "n45", name: "Djamila",   cat: "femmes",  size: "XL",  ...N(45) },
   { id: "n46", name: "Souad",     cat: "femmes",  size: "XL",  ...N(46) },
   { id: "n52", name: "Malika",    cat: "femmes",  size: "XL",  ...N(52) },
   { id: "n62", name: "Lamia",     cat: "femmes",  size: "XL",  ...N(62) },
-  { id: "o01", name: "Samira",    cat: "femmes",  size: "XXL", ...O(1) },
+  { id: "n02", name: "Lilia",     cat: "femmes",  size: "XS",  ...N(2), hidden: true },
   // ---------- Hommes ----------
   { id: "o08", name: "Rayan",     cat: "hommes",  size: "S",   ...O(8) },
+  { id: "o10", name: "Adam",      cat: "hommes",  size: "M",   ...O(10) },
+  { id: "o09", name: "Karim",     cat: "hommes",  size: "L",   ...O(9) },
   { id: "n18", name: "Mehdi",     cat: "hommes",  size: "S",   ...N(18) },
   { id: "n20", name: "Bilal",     cat: "hommes",  size: "S",   ...N(20) },
   { id: "n22", name: "Hamza",     cat: "hommes",  size: "S",   ...N(22) },
-  { id: "o10", name: "Adam",      cat: "hommes",  size: "M",   ...O(10) },
   { id: "n09", name: "Sofiane",   cat: "hommes",  size: "M",   ...N(9) },
   { id: "n16", name: "Nassim",    cat: "hommes",  size: "M",   ...N(16) },
   { id: "n17", name: "Amine",     cat: "hommes",  size: "M",   ...N(17) },
   { id: "n21", name: "Riad",      cat: "hommes",  size: "M",   ...N(21) },
   { id: "n25", name: "Farid",     cat: "hommes",  size: "M",   ...N(25) },
-  { id: "o09", name: "Karim",     cat: "hommes",  size: "L",   ...O(9) },
   { id: "n10", name: "Walid",     cat: "hommes",  size: "L",   ...N(10) },
   { id: "n11", name: "Mourad",    cat: "hommes",  size: "L",   ...N(11) },
   { id: "n12", name: "Samir",     cat: "hommes",  size: "L",   ...N(12) },
@@ -101,27 +103,27 @@ const MODELS = [
   { id: "n15", name: "Djamel",    cat: "hommes",  size: "XXL", ...N(15) },
   // ---------- Bébés ----------
   { id: "o19", name: "Yanis",     cat: "bebes",   size: "XS",  ...O(19) },
-  { id: "n42", name: "Amira",     cat: "bebes",   size: "XS",  ...N(42) },
   { id: "o20", name: "Wassim",    cat: "bebes",   size: "S",   ...O(20) },
+  { id: "n42", name: "Amira",     cat: "bebes",   size: "XS",  ...N(42) },
   { id: "n43", name: "Taha",      cat: "bebes",   size: "S",   ...N(43) },
   // ---------- Enfants ----------
   { id: "o12", name: "Nour",      cat: "enfants", size: "XS",  ...O(12) },
   { id: "o14", name: "Anis",      cat: "enfants", size: "XS",  ...O(14) },
+  { id: "o11", name: "Maya",      cat: "enfants", size: "S",   ...O(11) },
+  { id: "o16", name: "Lyna",      cat: "enfants", size: "S",   ...O(16) },
+  { id: "o15", name: "Yacine",    cat: "enfants", size: "S",   ...O(15) },
+  { id: "o13", name: "Ilyes",     cat: "enfants", size: "M",   ...O(13) },
   { id: "n26", name: "Malak",     cat: "enfants", size: "XS",  ...N(26) },
   { id: "n28", name: "Hiba",      cat: "enfants", size: "XS",  ...N(28) },
   { id: "n30", name: "Aya",       cat: "enfants", size: "XS",  ...N(30) },
   { id: "n31", name: "Ritaj",     cat: "enfants", size: "XS",  ...N(31) },
   { id: "n37", name: "Iyad",      cat: "enfants", size: "XS",  ...N(37) },
   { id: "n38", name: "Adem",      cat: "enfants", size: "XS",  ...N(38) },
-  { id: "o11", name: "Maya",      cat: "enfants", size: "S",   ...O(11) },
-  { id: "o16", name: "Lyna",      cat: "enfants", size: "S",   ...O(16) },
-  { id: "o15", name: "Yacine",    cat: "enfants", size: "S",   ...O(15) },
   { id: "n32", name: "Lamis",     cat: "enfants", size: "S",   ...N(32) },
   { id: "n33", name: "Nihad",     cat: "enfants", size: "S",   ...N(33) },
   { id: "n35", name: "Ayoub",     cat: "enfants", size: "S",   ...N(35) },
   { id: "n36", name: "Islem",     cat: "enfants", size: "S",   ...N(36) },
   { id: "n41", name: "Younes",    cat: "enfants", size: "S",   ...N(41) },
-  { id: "o13", name: "Ilyes",     cat: "enfants", size: "M",   ...O(13) },
   { id: "n27", name: "Assil",     cat: "enfants", size: "M",   ...N(27) },
   { id: "n34", name: "Ghada",     cat: "enfants", size: "M",   ...N(34) },
   { id: "n39", name: "Haithem",   cat: "enfants", size: "M",   ...N(39) },
@@ -212,34 +214,82 @@ const LOCATIONS = [
 /* ---------- PORTFOLIO (الخدمات لي درتيهم) ---------- */
 // pos = partie de l'image à montrer dans la carte (16:10)
 const PORTFOLIO = [
-  { title: "Karakou · des toits de la Casbah", tag: "Mode · Traditionnel", quality: "ultra", video: "assets/portfolio/karakou-casbah.mp4" },
-  { title: "Campagne · mannequin & bijoux", tag: "Vidéo",               video: "assets/videos/hero-2-mannequin.mp4" },
-  { title: "Karakou velours brodé",         tag: "Mode · Traditionnel", img: "assets/portfolio/karakou-velours.webp", pos: "50% 30%" },
-  { title: "Boucles d'oreilles or & diamants", tag: "Bijoux",           img: "assets/portfolio/boucles-or-diamants.webp", pos: "50% 55%" },
-  { title: "Pull en maille · e-commerce",   tag: "Mode · Moderne",      img: "assets/portfolio/pull-maille.webp" },
-  { title: "Écouteurs sans fil · pub",      tag: "Produit",             img: "assets/portfolio/ecouteurs.webp" },
-  { title: "Portrait bijoux · lumière or",  tag: "Bijoux",              img: "assets/hero-frames/shot3-portrait-bijoux.webp", pos: "65% 35%" },
+  {"title":"Karakou · des toits de la Casbah","tag":"Mode · Traditionnel","quality":"ultra","video":"assets/portfolio/karakou-casbah.mp4","poster":"assets/portfolio/karakou-casbah.webp"},
+  {"title":"Veste fourrure · le tour","tag":"Mode · Femme","quality":"ultra","video":"assets/portfolio/fourrure-tour.mp4","poster":"assets/portfolio/fourrure-tour.webp"},
+  {"title":"Sac rouge · rue Didouche Mourad","tag":"Accessoires","quality":"ultra","video":"assets/portfolio/sac-diva.mp4","poster":"assets/portfolio/sac-diva.webp"},
+  {"title":"Escarpins · les pas","tag":"Accessoires","quality":"ultra","video":"assets/portfolio/escarpins-film.mp4","poster":"assets/portfolio/escarpins-film.webp"},
+  {"title":"Sac rouge · lumière","tag":"Accessoires","quality":"ultra","video":"assets/portfolio/sac-lumiere.mp4","poster":"assets/portfolio/sac-lumiere.webp"},
+  {"title":"Rouge à lèvres · or","tag":"Beauté","quality":"ultra","video":"assets/portfolio/rouge-film.mp4","poster":"assets/portfolio/rouge-film.webp"},
+  {"title":"Tenue sport · Sablettes","tag":"Sport","quality":"ultra","video":"assets/portfolio/sport-course.mp4","poster":"assets/portfolio/sport-course.webp"},
+  {"title":"Pyjama satin · rires","tag":"Mode · Nuit","quality":"ultra","video":"assets/portfolio/pyjama-rire.mp4","poster":"assets/portfolio/pyjama-rire.webp"},
+  {"title":"Écouteurs · démo produit","tag":"Produit","quality":"ultra","video":"assets/portfolio/ecouteurs-film.mp4","poster":"assets/portfolio/ecouteurs-film.webp"},
+  {"title":"Veste fourrure · studio","tag":"Mode · Femme","quality":"pro","img":"assets/portfolio/fourrure-face.webp"},
+  {"title":"Veste fourrure · dos","tag":"Mode · Femme","quality":"pro","img":"assets/portfolio/fourrure-dos.webp"},
+  {"title":"Manteau fourrure long","tag":"Mode · Femme","quality":"pro","img":"assets/portfolio/manteau-fourrure.webp"},
+  {"title":"Col fourrure · gros plan","tag":"Mode · Femme","quality":"pro","img":"assets/portfolio/fourrure-col.webp"},
+  {"title":"Veste fourrure · assise","tag":"Mode · Femme","quality":"pro","img":"assets/portfolio/fourrure-assise.webp"},
+  {"title":"Fourrure · portrait","tag":"Mode · Femme","quality":"pro","img":"assets/portfolio/fourrure-portrait.webp"},
+  {"title":"Pyjama satin · tour d'oreillers","tag":"Mode · Nuit","quality":"pro","img":"assets/portfolio/pyjama-tour.webp"},
+  {"title":"Pyjama satin · coulisses","tag":"Mode · Nuit","quality":"pro","img":"assets/portfolio/pyjama-oreillers.webp"},
+  {"title":"Tenue sport · footing","tag":"Sport","quality":"pro","img":"assets/portfolio/sport-sablettes.webp"},
+  {"title":"Tenue sport · détail tissu","tag":"Sport","quality":"pro","img":"assets/portfolio/sport-tissu.webp"},
+  {"title":"Tenue sport · foulée","tag":"Sport","quality":"pro","img":"assets/portfolio/sport-baskets.webp"},
+  {"title":"Sac rouge · nature morte","tag":"Accessoires","quality":"pro","img":"assets/portfolio/sac-rouge-pierre.webp"},
+  {"title":"Sac rouge · passage piéton","tag":"Accessoires","quality":"pro","img":"assets/portfolio/sac-rouge-rue.webp"},
+  {"title":"Escarpins · 4 couleurs","tag":"Accessoires","quality":"pro","img":"assets/portfolio/escarpins-marches.webp"},
+  {"title":"Escarpins sauge","tag":"Accessoires","quality":"pro","img":"assets/portfolio/escarpins-pas.webp"},
+  {"title":"Rouge à lèvres · étagère","tag":"Beauté","quality":"pro","img":"assets/portfolio/rouge-a-levres.webp"},
+  {"title":"Crème · tube vert","tag":"Beauté","quality":"pro","img":"assets/portfolio/creme-tube.webp"},
+  {"title":"Lookbook · projecteur","tag":"Mode · Femme","quality":"pro","img":"assets/portfolio/look-projecteur.webp"},
+  {"title":"Lookbook · lecture","tag":"Mode · Femme","quality":"pro","img":"assets/portfolio/look-lecture.webp"},
+  {"title":"Lookbook · métro","tag":"Mode · Femme","quality":"pro","img":"assets/portfolio/look-metro.webp"},
+  {"title":"Lookbook · noir & blanc","tag":"Mode · Femme","quality":"pro","img":"assets/portfolio/look-allongee.webp"},
+  {"title":"Lookbook · arcades","tag":"Mode · Femme","quality":"pro","img":"assets/portfolio/look-arcades.webp"},
+  {"title":"Lookbook · escalier","tag":"Mode · Femme","quality":"pro","img":"assets/portfolio/look-escalier.webp"},
+  {"title":"Lookbook · colonnes","tag":"Mode · Femme","quality":"pro","img":"assets/portfolio/look-colonnes.webp"},
+  {"title":"Lookbook · toit","tag":"Mode · Femme","quality":"pro","img":"assets/portfolio/look-toit.webp"},
+  {"title":"Lookbook · visière","tag":"Mode · Femme","quality":"pro","img":"assets/portfolio/look-visiere.webp"},
+  {"title":"Lookbook · mur bleu","tag":"Mode · Femme","quality":"pro","img":"assets/portfolio/look-mur-bleu.webp"},
+  {"title":"Lookbook · rire","tag":"Mode · Femme","quality":"pro","img":"assets/portfolio/look-rire.webp"},
+  {"title":"Lookbook · cuir","tag":"Mode · Femme","quality":"pro","img":"assets/portfolio/look-cuir.webp"},
+  {"title":"Lookbook · nuit","tag":"Mode · Femme","quality":"pro","img":"assets/portfolio/look-nuit.webp"},
+  {"title":"Lookbook · pluie","tag":"Mode · Femme","quality":"pro","img":"assets/portfolio/look-pluie.webp"},
+  {"title":"Lookbook · satin","tag":"Mode · Femme","quality":"pro","img":"assets/portfolio/look-satin.webp"},
+  {"title":"Lookbook · dentelle","tag":"Mode · Femme","quality":"pro","img":"assets/portfolio/look-dentelle.webp"},
+  {"title":"Lookbook · patchwork","tag":"Mode · Femme","quality":"pro","img":"assets/portfolio/look-patchwork.webp"},
+  {"title":"Homme · costume crème","tag":"Mode · Homme","quality":"pro","img":"assets/portfolio/homme-costume.webp"},
+  {"title":"Homme · portrait","tag":"Mode · Homme","quality":"pro","img":"assets/portfolio/homme-portrait.webp"},
+  {"title":"Homme · utilitaire","tag":"Mode · Homme","quality":"pro","img":"assets/portfolio/homme-utilitaire.webp"},
+  {"title":"Homme · cadrage","tag":"Mode · Homme","quality":"pro","img":"assets/portfolio/homme-mains.webp"},
+  {"title":"Homme · voiture vintage","tag":"Mode · Homme","quality":"pro","img":"assets/portfolio/homme-voiture.webp"},
+  {"title":"Homme · couleur","tag":"Mode · Homme","quality":"pro","img":"assets/portfolio/homme-chaise.webp"},
+  {"title":"Campagne · mannequin & bijoux","tag":"Vidéo","video":"assets/videos/hero-2-mannequin.mp4"},
+  {"title":"Karakou velours brodé","tag":"Mode · Traditionnel","img":"assets/portfolio/karakou-velours.webp","pos":"50% 30%"},
+  {"title":"Boucles d'oreilles or & diamants","tag":"Bijoux","img":"assets/portfolio/boucles-or-diamants.webp","pos":"50% 55%"},
+  {"title":"Pull en maille · e-commerce","tag":"Mode · Moderne","img":"assets/portfolio/pull-maille.webp"},
+  {"title":"Écouteurs sans fil · pub","tag":"Produit","img":"assets/portfolio/ecouteurs.webp"},
+  {"title":"Portrait bijoux · lumière or","tag":"Bijoux","img":"assets/hero-frames/shot3-portrait-bijoux.webp","pos":"65% 35%"},
 ];
 
 /* ---------- PACKS (الأسعار — بدليهم) ---------- */
 const PACKS = [
   {
-    id: "sample", name: "Sample", price: "—", period: "une fois",
+    id: "sample", name: "Sample", price: "49", period: "une fois",
     desc: "Pour tester la qualité avant de s'engager.",
     features: ["3 photos HD", "1 mannequin", "1 location studio", "Livraison 48h"],
   },
   {
-    id: "standard", name: "Standard", price: "—", period: "/ mois",
+    id: "standard", name: "Standard", price: "299", period: "/ mois",
     desc: "Pour les boutiques qui publient chaque semaine.",
     features: ["20 photos HD", "2 vidéos courtes (10s)", "3 mannequins au choix", "Studios + 1 extérieur"],
   },
   {
-    id: "pro", name: "Pro", price: "—", period: "/ mois", featured: true,
+    id: "pro", name: "Pro", price: "599", period: "/ mois", featured: true,
     desc: "Le meilleur choix pour vendre sur Instagram & TikTok.",
     features: ["50 photos HD", "6 vidéos (jusqu'à 30s)", "Mannequins illimités", "Toutes les locations", "1 vidéo scénario"],
   },
   {
-    id: "ultra", name: "Ultra", price: "—", period: "/ mois",
+    id: "ultra", name: "Ultra", price: "1,199", period: "/ mois",
     desc: "Pour les marques qui veulent une vraie campagne.",
     features: ["Photos illimitées", "15 vidéos 4K", "Campagne complète", "Mannequin exclusif", "Priorité 24h"],
   },

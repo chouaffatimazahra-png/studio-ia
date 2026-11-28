@@ -2,7 +2,7 @@
   "site": {
     "whatsapp": "213667526459",
     "email": "magicseedsai@gmail.com",
-    "currency": "DA",
+    "currency": "USD",
     "owner": "chouaf Fatima zahra",
     "social": {
       "instagram": "",
@@ -16,22 +16,22 @@
     {
       "id": "sample",
       "name": "Sample",
-      "price": "—"
+      "price": "49"
     },
     {
       "id": "standard",
       "name": "Standard",
-      "price": "—"
+      "price": "299"
     },
     {
       "id": "pro",
       "name": "Pro",
-      "price": "—"
+      "price": "599"
     },
     {
       "id": "ultra",
       "name": "Ultra",
-      "price": "—"
+      "price": "1,199"
     }
   ],
   "models": [
@@ -40,26 +40,16 @@
       "name": "Rania",
       "cat": "femmes",
       "size": "XS",
-      "sheet": "assets/models/final/o07.png",
+      "sheet": "assets/models/final/o07.webp",
       "face": "assets/models/final/faces/o07.jpg",
       "frames": 4
-    },
-    {
-      "id": "n02",
-      "name": "Lilia",
-      "cat": "femmes",
-      "size": "XS",
-      "sheet": "assets/models/final/n02.png",
-      "face": "assets/models/final/faces/n02.jpg",
-      "frames": 2,
-      "hero": false
     },
     {
       "id": "o03",
       "name": "Lina",
       "cat": "femmes",
       "size": "S",
-      "sheet": "assets/models/final/o03.png",
+      "sheet": "assets/models/final/o03.webp",
       "face": "assets/models/final/faces/o03.jpg",
       "frames": 4
     },
@@ -68,7 +58,7 @@
       "name": "Yasmine",
       "cat": "femmes",
       "size": "S",
-      "sheet": "assets/models/final/o21.png",
+      "sheet": "assets/models/final/o21.webp",
       "face": "assets/models/final/faces/o21.jpg",
       "frames": 4
     },
@@ -77,7 +67,7 @@
       "name": "Imane",
       "cat": "femmes",
       "size": "S",
-      "sheet": "assets/models/final/o23.png",
+      "sheet": "assets/models/final/o23.webp",
       "face": "assets/models/final/faces/o23.jpg",
       "frames": 4
     },
@@ -86,8 +76,62 @@
       "name": "Kenza",
       "cat": "femmes",
       "size": "S",
-      "sheet": "assets/models/final/o04.png",
+      "sheet": "assets/models/final/o04.webp",
       "face": "assets/models/final/faces/o04.jpg",
+      "frames": 4
+    },
+    {
+      "id": "o22",
+      "name": "Meriem",
+      "cat": "femmes",
+      "size": "M",
+      "sheet": "assets/models/final/o22.webp",
+      "face": "assets/models/final/faces/o22.jpg",
+      "frames": 4
+    },
+    {
+      "id": "o24",
+      "name": "Selma",
+      "cat": "femmes",
+      "size": "M",
+      "sheet": "assets/models/final/o24.webp",
+      "face": "assets/models/final/faces/o24.jpg",
+      "frames": 4
+    },
+    {
+      "id": "o05",
+      "name": "Sarah",
+      "cat": "femmes",
+      "size": "M",
+      "sheet": "assets/models/final/o05.webp",
+      "face": "assets/models/final/faces/o05.jpg",
+      "frames": 4
+    },
+    {
+      "id": "o06",
+      "name": "Amel",
+      "cat": "femmes",
+      "size": "L",
+      "sheet": "assets/models/final/o06.webp",
+      "face": "assets/models/final/faces/o06.jpg",
+      "frames": 4
+    },
+    {
+      "id": "o02",
+      "name": "Nadia",
+      "cat": "femmes",
+      "size": "XL",
+      "sheet": "assets/models/final/o02.webp",
+      "face": "assets/models/final/faces/o02.jpg",
+      "frames": 4
+    },
+    {
+      "id": "o01",
+      "name": "Samira",
+      "cat": "femmes",
+      "size": "XXL",
+      "sheet": "assets/models/final/o01.webp",
+      "face": "assets/models/final/faces/o01.jpg",
       "frames": 4
     },
     {
@@ -95,7 +139,7 @@
       "name": "Amina",
       "cat": "femmes",
       "size": "S",
-      "sheet": "assets/models/final/n01.png",
+      "sheet": "assets/models/final/n01.webp",
       "face": "assets/models/final/faces/n01.jpg",
       "frames": 2,
       "hero": false
@@ -105,7 +149,7 @@
       "name": "Asma",
       "cat": "femmes",
       "size": "S",
-      "sheet": "assets/models/final/n05.png",
+      "sheet": "assets/models/final/n05.webp",
       "face": "assets/models/final/faces/n05.jpg",
       "frames": 2,
       "hero": false
@@ -115,7 +159,7 @@
       "name": "Feriel",
       "cat": "femmes",
       "size": "S",
-      "sheet": "assets/models/final/n53.png",
+      "sheet": "assets/models/final/n53.webp",
       "face": "assets/models/final/faces/n53.jpg",
       "frames": 2,
       "hero": false
@@ -125,7 +169,7 @@
       "name": "Ikram",
       "cat": "femmes",
       "size": "S",
-      "sheet": "assets/models/final/n54.png",
+      "sheet": "assets/models/final/n54.webp",
       "face": "assets/models/final/faces/n54.jpg",
       "frames": 2,
       "hero": false
@@ -135,44 +179,17 @@
       "name": "Nesrine",
       "cat": "femmes",
       "size": "S",
-      "sheet": "assets/models/final/n59.png",
+      "sheet": "assets/models/final/n59.webp",
       "face": "assets/models/final/faces/n59.jpg",
       "frames": 2,
       "hero": false
-    },
-    {
-      "id": "o22",
-      "name": "Meriem",
-      "cat": "femmes",
-      "size": "M",
-      "sheet": "assets/models/final/o22.png",
-      "face": "assets/models/final/faces/o22.jpg",
-      "frames": 4
-    },
-    {
-      "id": "o24",
-      "name": "Selma",
-      "cat": "femmes",
-      "size": "M",
-      "sheet": "assets/models/final/o24.png",
-      "face": "assets/models/final/faces/o24.jpg",
-      "frames": 4
-    },
-    {
-      "id": "o05",
-      "name": "Sarah",
-      "cat": "femmes",
-      "size": "M",
-      "sheet": "assets/models/final/o05.png",
-      "face": "assets/models/final/faces/o05.jpg",
-      "frames": 4
     },
     {
       "id": "n07",
       "name": "Sabrina",
       "cat": "femmes",
       "size": "M",
-      "sheet": "assets/models/final/n07.png",
+      "sheet": "assets/models/final/n07.webp",
       "face": "assets/models/final/faces/n07.jpg",
       "frames": 2,
       "hero": false
@@ -182,7 +199,7 @@
       "name": "Chahrazed",
       "cat": "femmes",
       "size": "M",
-      "sheet": "assets/models/final/n44.png",
+      "sheet": "assets/models/final/n44.webp",
       "face": "assets/models/final/faces/n44.jpg",
       "frames": 2,
       "hero": false
@@ -192,7 +209,7 @@
       "name": "Houda",
       "cat": "femmes",
       "size": "M",
-      "sheet": "assets/models/final/n47.png",
+      "sheet": "assets/models/final/n47.webp",
       "face": "assets/models/final/faces/n47.jpg",
       "frames": 2,
       "hero": false
@@ -202,26 +219,17 @@
       "name": "Leila",
       "cat": "femmes",
       "size": "M",
-      "sheet": "assets/models/final/n55.png",
+      "sheet": "assets/models/final/n55.webp",
       "face": "assets/models/final/faces/n55.jpg",
       "frames": 2,
       "hero": false
-    },
-    {
-      "id": "o06",
-      "name": "Amel",
-      "cat": "femmes",
-      "size": "L",
-      "sheet": "assets/models/final/o06.png",
-      "face": "assets/models/final/faces/o06.jpg",
-      "frames": 4
     },
     {
       "id": "n03",
       "name": "Hania",
       "cat": "femmes",
       "size": "L",
-      "sheet": "assets/models/final/n03.png",
+      "sheet": "assets/models/final/n03.webp",
       "face": "assets/models/final/faces/n03.jpg",
       "frames": 2,
       "hero": false
@@ -231,7 +239,7 @@
       "name": "Wafa",
       "cat": "femmes",
       "size": "L",
-      "sheet": "assets/models/final/n48.png",
+      "sheet": "assets/models/final/n48.webp",
       "face": "assets/models/final/faces/n48.jpg",
       "frames": 2,
       "hero": false
@@ -241,7 +249,7 @@
       "name": "Assia",
       "cat": "femmes",
       "size": "L",
-      "sheet": "assets/models/final/n49.png",
+      "sheet": "assets/models/final/n49.webp",
       "face": "assets/models/final/faces/n49.jpg",
       "frames": 2,
       "hero": false
@@ -251,7 +259,7 @@
       "name": "Siham",
       "cat": "femmes",
       "size": "L",
-      "sheet": "assets/models/final/n50.png",
+      "sheet": "assets/models/final/n50.webp",
       "face": "assets/models/final/faces/n50.jpg",
       "frames": 2,
       "hero": false
@@ -261,7 +269,7 @@
       "name": "Naima",
       "cat": "femmes",
       "size": "L",
-      "sheet": "assets/models/final/n51.png",
+      "sheet": "assets/models/final/n51.webp",
       "face": "assets/models/final/faces/n51.jpg",
       "frames": 2,
       "hero": false
@@ -271,7 +279,7 @@
       "name": "Zineb",
       "cat": "femmes",
       "size": "L",
-      "sheet": "assets/models/final/n56.png",
+      "sheet": "assets/models/final/n56.webp",
       "face": "assets/models/final/faces/n56.jpg",
       "frames": 2,
       "hero": false
@@ -281,7 +289,7 @@
       "name": "Khadidja",
       "cat": "femmes",
       "size": "L",
-      "sheet": "assets/models/final/n57.png",
+      "sheet": "assets/models/final/n57.webp",
       "face": "assets/models/final/faces/n57.jpg",
       "frames": 2,
       "hero": false
@@ -291,26 +299,17 @@
       "name": "Manel",
       "cat": "femmes",
       "size": "L",
-      "sheet": "assets/models/final/n58.png",
+      "sheet": "assets/models/final/n58.webp",
       "face": "assets/models/final/faces/n58.jpg",
       "frames": 2,
       "hero": false
-    },
-    {
-      "id": "o02",
-      "name": "Nadia",
-      "cat": "femmes",
-      "size": "XL",
-      "sheet": "assets/models/final/o02.png",
-      "face": "assets/models/final/faces/o02.jpg",
-      "frames": 4
     },
     {
       "id": "n45",
       "name": "Djamila",
       "cat": "femmes",
       "size": "XL",
-      "sheet": "assets/models/final/n45.png",
+      "sheet": "assets/models/final/n45.webp",
       "face": "assets/models/final/faces/n45.jpg",
       "frames": 2,
       "hero": false
@@ -320,7 +319,7 @@
       "name": "Souad",
       "cat": "femmes",
       "size": "XL",
-      "sheet": "assets/models/final/n46.png",
+      "sheet": "assets/models/final/n46.webp",
       "face": "assets/models/final/faces/n46.jpg",
       "frames": 2,
       "hero": false
@@ -330,7 +329,7 @@
       "name": "Malika",
       "cat": "femmes",
       "size": "XL",
-      "sheet": "assets/models/final/n52.png",
+      "sheet": "assets/models/final/n52.webp",
       "face": "assets/models/final/faces/n52.jpg",
       "frames": 2,
       "hero": false
@@ -340,27 +339,47 @@
       "name": "Lamia",
       "cat": "femmes",
       "size": "XL",
-      "sheet": "assets/models/final/n62.png",
+      "sheet": "assets/models/final/n62.webp",
       "face": "assets/models/final/faces/n62.jpg",
       "frames": 2,
       "hero": false
     },
     {
-      "id": "o01",
-      "name": "Samira",
+      "id": "n02",
+      "name": "Lilia",
       "cat": "femmes",
-      "size": "XXL",
-      "sheet": "assets/models/final/o01.png",
-      "face": "assets/models/final/faces/o01.jpg",
-      "frames": 4
+      "size": "XS",
+      "sheet": "assets/models/final/n02.webp",
+      "face": "assets/models/final/faces/n02.jpg",
+      "frames": 2,
+      "hero": false,
+      "hidden": true
     },
     {
       "id": "o08",
       "name": "Rayan",
       "cat": "hommes",
       "size": "S",
-      "sheet": "assets/models/final/o08.png",
+      "sheet": "assets/models/final/o08.webp",
       "face": "assets/models/final/faces/o08.jpg",
+      "frames": 4
+    },
+    {
+      "id": "o10",
+      "name": "Adam",
+      "cat": "hommes",
+      "size": "M",
+      "sheet": "assets/models/final/o10.webp",
+      "face": "assets/models/final/faces/o10.jpg",
+      "frames": 4
+    },
+    {
+      "id": "o09",
+      "name": "Karim",
+      "cat": "hommes",
+      "size": "L",
+      "sheet": "assets/models/final/o09.webp",
+      "face": "assets/models/final/faces/o09.jpg",
       "frames": 4
     },
     {
@@ -368,7 +387,7 @@
       "name": "Mehdi",
       "cat": "hommes",
       "size": "S",
-      "sheet": "assets/models/final/n18.png",
+      "sheet": "assets/models/final/n18.webp",
       "face": "assets/models/final/faces/n18.jpg",
       "frames": 2,
       "hero": false
@@ -378,7 +397,7 @@
       "name": "Bilal",
       "cat": "hommes",
       "size": "S",
-      "sheet": "assets/models/final/n20.png",
+      "sheet": "assets/models/final/n20.webp",
       "face": "assets/models/final/faces/n20.jpg",
       "frames": 2,
       "hero": false
@@ -388,26 +407,17 @@
       "name": "Hamza",
       "cat": "hommes",
       "size": "S",
-      "sheet": "assets/models/final/n22.png",
+      "sheet": "assets/models/final/n22.webp",
       "face": "assets/models/final/faces/n22.jpg",
       "frames": 2,
       "hero": false
-    },
-    {
-      "id": "o10",
-      "name": "Adam",
-      "cat": "hommes",
-      "size": "M",
-      "sheet": "assets/models/final/o10.png",
-      "face": "assets/models/final/faces/o10.jpg",
-      "frames": 4
     },
     {
       "id": "n09",
       "name": "Sofiane",
       "cat": "hommes",
       "size": "M",
-      "sheet": "assets/models/final/n09.png",
+      "sheet": "assets/models/final/n09.webp",
       "face": "assets/models/final/faces/n09.jpg",
       "frames": 2,
       "hero": false
@@ -417,7 +427,7 @@
       "name": "Nassim",
       "cat": "hommes",
       "size": "M",
-      "sheet": "assets/models/final/n16.png",
+      "sheet": "assets/models/final/n16.webp",
       "face": "assets/models/final/faces/n16.jpg",
       "frames": 2,
       "hero": false
@@ -427,7 +437,7 @@
       "name": "Amine",
       "cat": "hommes",
       "size": "M",
-      "sheet": "assets/models/final/n17.png",
+      "sheet": "assets/models/final/n17.webp",
       "face": "assets/models/final/faces/n17.jpg",
       "frames": 2,
       "hero": false
@@ -437,7 +447,7 @@
       "name": "Riad",
       "cat": "hommes",
       "size": "M",
-      "sheet": "assets/models/final/n21.png",
+      "sheet": "assets/models/final/n21.webp",
       "face": "assets/models/final/faces/n21.jpg",
       "frames": 2,
       "hero": false
@@ -447,26 +457,17 @@
       "name": "Farid",
       "cat": "hommes",
       "size": "M",
-      "sheet": "assets/models/final/n25.png",
+      "sheet": "assets/models/final/n25.webp",
       "face": "assets/models/final/faces/n25.jpg",
       "frames": 2,
       "hero": false
-    },
-    {
-      "id": "o09",
-      "name": "Karim",
-      "cat": "hommes",
-      "size": "L",
-      "sheet": "assets/models/final/o09.png",
-      "face": "assets/models/final/faces/o09.jpg",
-      "frames": 4
     },
     {
       "id": "n10",
       "name": "Walid",
       "cat": "hommes",
       "size": "L",
-      "sheet": "assets/models/final/n10.png",
+      "sheet": "assets/models/final/n10.webp",
       "face": "assets/models/final/faces/n10.jpg",
       "frames": 2,
       "hero": false
@@ -476,7 +477,7 @@
       "name": "Mourad",
       "cat": "hommes",
       "size": "L",
-      "sheet": "assets/models/final/n11.png",
+      "sheet": "assets/models/final/n11.webp",
       "face": "assets/models/final/faces/n11.jpg",
       "frames": 2,
       "hero": false
@@ -486,7 +487,7 @@
       "name": "Samir",
       "cat": "hommes",
       "size": "L",
-      "sheet": "assets/models/final/n12.png",
+      "sheet": "assets/models/final/n12.webp",
       "face": "assets/models/final/faces/n12.jpg",
       "frames": 2,
       "hero": false
@@ -496,7 +497,7 @@
       "name": "Hichem",
       "cat": "hommes",
       "size": "L",
-      "sheet": "assets/models/final/n23.png",
+      "sheet": "assets/models/final/n23.webp",
       "face": "assets/models/final/faces/n23.jpg",
       "frames": 2,
       "hero": false
@@ -506,7 +507,7 @@
       "name": "Lotfi",
       "cat": "hommes",
       "size": "L",
-      "sheet": "assets/models/final/n24.png",
+      "sheet": "assets/models/final/n24.webp",
       "face": "assets/models/final/faces/n24.jpg",
       "frames": 2,
       "hero": false
@@ -516,7 +517,7 @@
       "name": "Redouane",
       "cat": "hommes",
       "size": "XL",
-      "sheet": "assets/models/final/n13.png",
+      "sheet": "assets/models/final/n13.webp",
       "face": "assets/models/final/faces/n13.jpg",
       "frames": 2,
       "hero": false
@@ -526,7 +527,7 @@
       "name": "Toufik",
       "cat": "hommes",
       "size": "XL",
-      "sheet": "assets/models/final/n19.png",
+      "sheet": "assets/models/final/n19.webp",
       "face": "assets/models/final/faces/n19.jpg",
       "frames": 2,
       "hero": false
@@ -536,7 +537,7 @@
       "name": "Nabil",
       "cat": "hommes",
       "size": "XXL",
-      "sheet": "assets/models/final/n14.png",
+      "sheet": "assets/models/final/n14.webp",
       "face": "assets/models/final/faces/n14.jpg",
       "frames": 2,
       "hero": false
@@ -546,7 +547,7 @@
       "name": "Djamel",
       "cat": "hommes",
       "size": "XXL",
-      "sheet": "assets/models/final/n15.png",
+      "sheet": "assets/models/final/n15.webp",
       "face": "assets/models/final/faces/n15.jpg",
       "frames": 2,
       "hero": false
@@ -556,8 +557,17 @@
       "name": "Yanis",
       "cat": "bebes",
       "size": "XS",
-      "sheet": "assets/models/final/o19.png",
+      "sheet": "assets/models/final/o19.webp",
       "face": "assets/models/final/faces/o19.jpg",
+      "frames": 4
+    },
+    {
+      "id": "o20",
+      "name": "Wassim",
+      "cat": "bebes",
+      "size": "S",
+      "sheet": "assets/models/final/o20.webp",
+      "face": "assets/models/final/faces/o20.jpg",
       "frames": 4
     },
     {
@@ -565,26 +575,17 @@
       "name": "Amira",
       "cat": "bebes",
       "size": "XS",
-      "sheet": "assets/models/final/n42.png",
+      "sheet": "assets/models/final/n42.webp",
       "face": "assets/models/final/faces/n42.jpg",
       "frames": 2,
       "hero": false
-    },
-    {
-      "id": "o20",
-      "name": "Wassim",
-      "cat": "bebes",
-      "size": "S",
-      "sheet": "assets/models/final/o20.png",
-      "face": "assets/models/final/faces/o20.jpg",
-      "frames": 4
     },
     {
       "id": "n43",
       "name": "Taha",
       "cat": "bebes",
       "size": "S",
-      "sheet": "assets/models/final/n43.png",
+      "sheet": "assets/models/final/n43.webp",
       "face": "assets/models/final/faces/n43.jpg",
       "frames": 2,
       "hero": false
@@ -594,7 +595,7 @@
       "name": "Nour",
       "cat": "enfants",
       "size": "XS",
-      "sheet": "assets/models/final/o12.png",
+      "sheet": "assets/models/final/o12.webp",
       "face": "assets/models/final/faces/o12.jpg",
       "frames": 4
     },
@@ -603,8 +604,44 @@
       "name": "Anis",
       "cat": "enfants",
       "size": "XS",
-      "sheet": "assets/models/final/o14.png",
+      "sheet": "assets/models/final/o14.webp",
       "face": "assets/models/final/faces/o14.jpg",
+      "frames": 4
+    },
+    {
+      "id": "o11",
+      "name": "Maya",
+      "cat": "enfants",
+      "size": "S",
+      "sheet": "assets/models/final/o11.webp",
+      "face": "assets/models/final/faces/o11.jpg",
+      "frames": 4
+    },
+    {
+      "id": "o16",
+      "name": "Lyna",
+      "cat": "enfants",
+      "size": "S",
+      "sheet": "assets/models/final/o16.webp",
+      "face": "assets/models/final/faces/o16.jpg",
+      "frames": 4
+    },
+    {
+      "id": "o15",
+      "name": "Yacine",
+      "cat": "enfants",
+      "size": "S",
+      "sheet": "assets/models/final/o15.webp",
+      "face": "assets/models/final/faces/o15.jpg",
+      "frames": 4
+    },
+    {
+      "id": "o13",
+      "name": "Ilyes",
+      "cat": "enfants",
+      "size": "M",
+      "sheet": "assets/models/final/o13.webp",
+      "face": "assets/models/final/faces/o13.jpg",
       "frames": 4
     },
     {
@@ -612,7 +649,7 @@
       "name": "Malak",
       "cat": "enfants",
       "size": "XS",
-      "sheet": "assets/models/final/n26.png",
+      "sheet": "assets/models/final/n26.webp",
       "face": "assets/models/final/faces/n26.jpg",
       "frames": 2,
       "hero": false
@@ -622,7 +659,7 @@
       "name": "Hiba",
       "cat": "enfants",
       "size": "XS",
-      "sheet": "assets/models/final/n28.png",
+      "sheet": "assets/models/final/n28.webp",
       "face": "assets/models/final/faces/n28.jpg",
       "frames": 2,
       "hero": false
@@ -632,7 +669,7 @@
       "name": "Aya",
       "cat": "enfants",
       "size": "XS",
-      "sheet": "assets/models/final/n30.png",
+      "sheet": "assets/models/final/n30.webp",
       "face": "assets/models/final/faces/n30.jpg",
       "frames": 2,
       "hero": false
@@ -642,7 +679,7 @@
       "name": "Ritaj",
       "cat": "enfants",
       "size": "XS",
-      "sheet": "assets/models/final/n31.png",
+      "sheet": "assets/models/final/n31.webp",
       "face": "assets/models/final/faces/n31.jpg",
       "frames": 2,
       "hero": false
@@ -652,7 +689,7 @@
       "name": "Iyad",
       "cat": "enfants",
       "size": "XS",
-      "sheet": "assets/models/final/n37.png",
+      "sheet": "assets/models/final/n37.webp",
       "face": "assets/models/final/faces/n37.jpg",
       "frames": 2,
       "hero": false
@@ -662,44 +699,17 @@
       "name": "Adem",
       "cat": "enfants",
       "size": "XS",
-      "sheet": "assets/models/final/n38.png",
+      "sheet": "assets/models/final/n38.webp",
       "face": "assets/models/final/faces/n38.jpg",
       "frames": 2,
       "hero": false
-    },
-    {
-      "id": "o11",
-      "name": "Maya",
-      "cat": "enfants",
-      "size": "S",
-      "sheet": "assets/models/final/o11.png",
-      "face": "assets/models/final/faces/o11.jpg",
-      "frames": 4
-    },
-    {
-      "id": "o16",
-      "name": "Lyna",
-      "cat": "enfants",
-      "size": "S",
-      "sheet": "assets/models/final/o16.png",
-      "face": "assets/models/final/faces/o16.jpg",
-      "frames": 4
-    },
-    {
-      "id": "o15",
-      "name": "Yacine",
-      "cat": "enfants",
-      "size": "S",
-      "sheet": "assets/models/final/o15.png",
-      "face": "assets/models/final/faces/o15.jpg",
-      "frames": 4
     },
     {
       "id": "n32",
       "name": "Lamis",
       "cat": "enfants",
       "size": "S",
-      "sheet": "assets/models/final/n32.png",
+      "sheet": "assets/models/final/n32.webp",
       "face": "assets/models/final/faces/n32.jpg",
       "frames": 2,
       "hero": false
@@ -709,7 +719,7 @@
       "name": "Nihad",
       "cat": "enfants",
       "size": "S",
-      "sheet": "assets/models/final/n33.png",
+      "sheet": "assets/models/final/n33.webp",
       "face": "assets/models/final/faces/n33.jpg",
       "frames": 2,
       "hero": false
@@ -719,7 +729,7 @@
       "name": "Ayoub",
       "cat": "enfants",
       "size": "S",
-      "sheet": "assets/models/final/n35.png",
+      "sheet": "assets/models/final/n35.webp",
       "face": "assets/models/final/faces/n35.jpg",
       "frames": 2,
       "hero": false
@@ -729,7 +739,7 @@
       "name": "Islem",
       "cat": "enfants",
       "size": "S",
-      "sheet": "assets/models/final/n36.png",
+      "sheet": "assets/models/final/n36.webp",
       "face": "assets/models/final/faces/n36.jpg",
       "frames": 2,
       "hero": false
@@ -739,26 +749,17 @@
       "name": "Younes",
       "cat": "enfants",
       "size": "S",
-      "sheet": "assets/models/final/n41.png",
+      "sheet": "assets/models/final/n41.webp",
       "face": "assets/models/final/faces/n41.jpg",
       "frames": 2,
       "hero": false
-    },
-    {
-      "id": "o13",
-      "name": "Ilyes",
-      "cat": "enfants",
-      "size": "M",
-      "sheet": "assets/models/final/o13.png",
-      "face": "assets/models/final/faces/o13.jpg",
-      "frames": 4
     },
     {
       "id": "n27",
       "name": "Assil",
       "cat": "enfants",
       "size": "M",
-      "sheet": "assets/models/final/n27.png",
+      "sheet": "assets/models/final/n27.webp",
       "face": "assets/models/final/faces/n27.jpg",
       "frames": 2,
       "hero": false
@@ -768,7 +769,7 @@
       "name": "Ghada",
       "cat": "enfants",
       "size": "M",
-      "sheet": "assets/models/final/n34.png",
+      "sheet": "assets/models/final/n34.webp",
       "face": "assets/models/final/faces/n34.jpg",
       "frames": 2,
       "hero": false
@@ -778,7 +779,7 @@
       "name": "Haithem",
       "cat": "enfants",
       "size": "M",
-      "sheet": "assets/models/final/n39.png",
+      "sheet": "assets/models/final/n39.webp",
       "face": "assets/models/final/faces/n39.jpg",
       "frames": 2,
       "hero": false
@@ -788,7 +789,7 @@
       "name": "Akram",
       "cat": "enfants",
       "size": "M",
-      "sheet": "assets/models/final/n40.png",
+      "sheet": "assets/models/final/n40.webp",
       "face": "assets/models/final/faces/n40.jpg",
       "frames": 2,
       "hero": false
@@ -798,7 +799,7 @@
       "name": "Rahaf",
       "cat": "enfants",
       "size": "L",
-      "sheet": "assets/models/final/n29.png",
+      "sheet": "assets/models/final/n29.webp",
       "face": "assets/models/final/faces/n29.jpg",
       "frames": 2,
       "hero": false
@@ -808,7 +809,7 @@
       "name": "Fatiha",
       "cat": "seniors",
       "size": "M",
-      "sheet": "assets/models/final/o17.png",
+      "sheet": "assets/models/final/o17.webp",
       "face": "assets/models/final/faces/o17.jpg",
       "frames": 4
     },
@@ -817,7 +818,7 @@
       "name": "Rachid",
       "cat": "seniors",
       "size": "L",
-      "sheet": "assets/models/final/o18.png",
+      "sheet": "assets/models/final/o18.webp",
       "face": "assets/models/final/faces/o18.jpg",
       "frames": 4
     }

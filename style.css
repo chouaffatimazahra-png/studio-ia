@@ -372,6 +372,9 @@ img, video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .card:hover .media > * { transform: scale(1.06); }
 .card .meta { display: flex; justify-content: space-between; align-items: center; padding: .8rem 1rem; font-size: .9rem; background: var(--bg-2); }
 .card .meta small { color: var(--muted); }
+/* portfolio : titre puis catégorie en dessous (les titres longs ne se collent plus à la catégorie) */
+#portGrid .card .meta { flex-direction: column; align-items: flex-start; gap: .15rem; }
+#portGrid .card .meta small { font-size: .78rem; }
 .card .check {
   position: absolute; top: .7rem; right: .7rem; width: 28px; height: 28px; border-radius: 50%;
   display: grid; place-items: center; font-size: .8rem;
@@ -432,6 +435,7 @@ img, video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .pack h3 { font-family: var(--serif); font-weight: 400; font-size: 1.8rem; }
 .pack .price { font-family: var(--serif); font-size: 2.4rem; }
 .pack .price small { font-family: var(--sans); font-size: .85rem; color: var(--muted); }
+.pack .price .from { display: block; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; margin-bottom: .15rem; }
 .pack .desc { color: var(--muted); font-size: .92rem; }
 .pack ul { list-style: none; display: flex; flex-direction: column; gap: .5rem; font-size: .92rem; flex: 1; }
 .pack li::before { content: "✦"; color: var(--accent); margin-right: .6rem; font-size: .75rem; }
@@ -481,6 +485,7 @@ img, video { display: block; width: 100%; height: 100%; object-fit: cover; }
 /* sous les packs : ce qui est inclus partout */
 .packs-note { margin: 1.6rem auto 0; max-width: 760px; color: var(--muted); font-size: .92rem; text-align: center; }
 .packs-note b { color: var(--ink); font-weight: 500; }
+.packs-dz { margin: .7rem auto 0; text-align: center; color: var(--muted); font-size: .85rem; }
 
 /* footer */
 .footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding: 2.5rem clamp(1rem, 6vw, 5rem); border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
@@ -645,6 +650,13 @@ html.terms-open { overflow: hidden; }
   .eq-answer { font-size: 1.5rem; }
   .u-card { min-height: 360px; padding: 1.5rem; }
   .u-card p { font-size: .9rem; }
+  /* domaines : l'objet a sa propre place au-dessus du texte → il ne chevauche plus le titre,
+     quelle que soit la taille de l'écran ou du texte (pas d'inclinaison 3D au doigt) */
+  .u-card { justify-content: flex-start; padding-top: 3rem; }
+  .u-obj { position: relative; left: auto; top: auto; display: block; height: 180px; width: auto; max-width: 86%;
+    margin: 0 auto 1.1rem; transform: none; transition: none; }
+  .u-card::after { top: calc(3rem + 168px); }
+  .u-card h3 { margin-top: auto; }
   .f-card { padding: 1.4rem; }
   .pack { padding: 1.5rem; gap: .7rem; }
   .steps li { padding-top: 1rem; }
