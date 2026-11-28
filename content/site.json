@@ -449,7 +449,7 @@
     },
     {
       "id": "n21",
-      "name": "Riad",
+      "name": "Marwan",
       "cat": "hommes",
       "size": "M",
       "sheet": "assets/models/final/n21.webp",
@@ -1203,8 +1203,8 @@
       "title": "Écouteurs · démo produit",
       "tag": "Produit",
       "quality": "ultra",
-      "video": "assets/portfolio/ecouteurs-film.mp4",
-      "poster": "assets/portfolio/ecouteurs-film.webp"
+      "video": "assets/portfolio/ecouteurs-film-v2.mp4",
+      "poster": "assets/portfolio/ecouteurs-film-v2.webp"
     },
     {
       "title": "Veste fourrure · studio",
