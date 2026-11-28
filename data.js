@@ -90,7 +90,7 @@ const MODELS = [
   { id: "n09", name: "Sofiane",   cat: "hommes",  size: "M",   ...N(9) },
   { id: "n16", name: "Nassim",    cat: "hommes",  size: "M",   ...N(16) },
   { id: "n17", name: "Amine",     cat: "hommes",  size: "M",   ...N(17) },
-  { id: "n21", name: "Marouane",      cat: "hommes",  size: "M",   ...N(21) },
+  { id: "n21", name: "Merouane",      cat: "hommes",  size: "M",   ...N(21) },
   { id: "n25", name: "Farid",     cat: "hommes",  size: "M",   ...N(25) },
   { id: "n10", name: "Walid",     cat: "hommes",  size: "L",   ...N(10) },
   { id: "n11", name: "Mourad",    cat: "hommes",  size: "L",   ...N(11) },
