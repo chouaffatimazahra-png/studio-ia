@@ -274,7 +274,7 @@ const PORTFOLIO = [
 /* ---------- PACKS (الأسعار — بدليهم) ---------- */
 const PACKS = [
   {
-    id: "sample", name: "Sample", price: "19", period: "une fois",
+    id: "sample", name: "Starter", price: "19", period: "une fois",
     desc: "Pour tester la qualité avant de s'engager.",
     features: ["4 photos HD", "1 mannequin", "1 location studio", "Livraison 48h"],
   },

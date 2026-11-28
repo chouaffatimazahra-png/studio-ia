@@ -15,7 +15,7 @@
   "packs": [
     {
       "id": "sample",
-      "name": "Sample",
+      "name": "Starter",
       "price": "19"
     },
     {
