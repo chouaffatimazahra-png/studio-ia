@@ -276,12 +276,12 @@ const PACKS = [
   {
     id: "sample", name: "Sample", price: "19", period: "une fois",
     desc: "Pour tester la qualité avant de s'engager.",
-    features: ["3 photos HD", "1 mannequin", "1 location studio", "Livraison 48h"],
+    features: ["4 photos HD", "1 mannequin", "1 location studio", "Livraison 48h"],
   },
   {
     id: "standard", name: "Standard", price: "99", period: "/ mois",
     desc: "Pour les boutiques qui publient chaque semaine.",
-    features: ["20 photos HD", "2 vidéos courtes (10s)", "3 mannequins au choix", "Studios + 1 extérieur"],
+    features: ["20 photos HD", "2 vidéos courtes (Reel)", "3 mannequins au choix", "Studios + 1 extérieur"],
   },
   {
     id: "pro", name: "Pro", price: "199", period: "/ mois", featured: true,
@@ -296,7 +296,7 @@ const PACKS = [
   // petite case à part sous les packs (mini: true) : une vidéo d'essai à prix fixe
   {
     id: "trial", name: "Vidéo d'essai", price: "23", period: "une fois", mini: true,
-    desc: "Une vidéo courte (5 à 8 s) de votre produit porté, pour tester avant de vous engager.",
+    desc: "Une vidéo courte de votre produit porté, pour tester avant de vous engager.",
     features: [],
   },
 ];
