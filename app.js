@@ -604,9 +604,21 @@ function startSite(savedData) {
   $("#terms").addEventListener("click", (e) => { if (e.target.id === "terms") closeTerms(); });
   addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#terms").hidden) closeTerms(); });
 
+  /* DÉMO « COMMENT ÇA MARCHE » : la vidéo de la langue choisie (chargée seulement quand elle devient visible) */
+  function renderHowto() {
+    const v = $("#howtoVid"); if (!v) return;
+    const lang = ["fr", "en", "ar"].includes(LANG) ? LANG : "en";
+    const src = `assets/videos/comment-ca-marche-${lang}.mp4`;
+    if (v.dataset.src === src) return;
+    v.dataset.src = src;
+    v.poster = `assets/videos/comment-ca-marche-${lang}.webp`;
+    if (v.getAttribute("src")) { v.src = src; v.play().catch(() => {}); } // déjà chargée : on change tout de suite
+  }
+
   /* LANGUE */
   function renderAll() {
     applyStaticI18n();
+    renderHowto();
     document.title = `${SITE.brand} — ${t("doc.title")}`;
     buildRotator();
     renderCasting();
@@ -626,6 +638,7 @@ function startSite(savedData) {
   renderMarquee();
   renderAll();
   firstRender = false;
+  if ($("#howtoVid")) lazyVid.observe($("#howtoVid"));
 
   /* reveal on scroll */
   const io = new IntersectionObserver((es) => es.forEach((e) => {
