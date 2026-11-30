@@ -30,7 +30,7 @@
   <!-- polices Google chargées sans bloquer la page (si Google est lent, le site s'affiche quand même) -->
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600&family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600&family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="style.css?v=20261128k" />
+  <link rel="stylesheet" href="style.css?v=20261130a" />
   <!-- téléphone : la 1re image du film d’accueil arrive tout de suite -->
   <link rel="preload" as="image" href="assets/hero-frames/hero-mobile-1-studio.webp" media="(max-width: 700px)" />
   <link rel="preload" as="image" href="assets/hero-frames/shot1-studio-dark.webp" media="(min-width: 701px)" />
@@ -261,6 +261,12 @@
     </div>
     <div class="packs" id="packsGrid"></div>
     <div class="packs-mini" id="packsMini"></div>
+    <!-- paiement PayPal.Me (lien « commercial », sans compte Business) : visible seulement si site.paypal est rempli -->
+    <div class="packs-pay" id="packsPay" hidden>
+      <p class="pay-title" data-i18n="pay.title">Aperçu validé ? Payez votre pack en un clic</p>
+      <div class="pay-btns" id="payBtns"></div>
+      <p class="pay-note" data-i18n="pay.note">Paiement sécurisé via PayPal (et par carte dans de nombreux pays). Vous préférez une facture ? Demandez-la sur WhatsApp.</p>
+    </div>
     <p class="packs-note reveal" data-i18n-html="packs.note">Dans tous les packs : <b>garantie fidélité</b>, <b>aperçu gratuit</b> avant paiement, tous les formats (9:16, 4:5, 1:1, fond blanc) et droits commerciaux. <b>Égérie exclusive</b> en option.</p>
     <p class="packs-dz reveal" data-i18n="packs.dz">🇩🇿 En Algérie : tarifs en dinars sur WhatsApp.</p>
   </section>
@@ -280,9 +286,28 @@
           </div>
           <p class="opt-note" data-i18n="opt.preview">Vous recevez d'abord un aperçu gratuit : vous ne payez que si vous validez.</p>
         </div>
+        <!-- photos du produit : appareil photo ou galerie → partagées dans WhatsApp (rien n'est stocké sur le site) -->
+        <div class="photo-send" id="photoSend">
+          <p class="ps-title"><span data-i18n="ps.title">Vos photos produit</span> <small data-i18n="ps.optional">facultatif</small></p>
+          <p class="ps-lead" data-i18n="ps.lead">Prenez votre produit en photo ou choisissez des photos déjà prises. Elles partent avec votre commande sur WhatsApp ; rien n'est enregistré sur ce site.</p>
+          <div class="ps-actions">
+            <label class="btn btn-ghost ps-btn"><input type="file" id="psCam" class="vh" accept="image/*" capture="environment"> <span aria-hidden="true">📷</span> <span data-i18n="ps.cam">Prendre une photo</span></label>
+            <label class="btn btn-ghost ps-btn"><input type="file" id="psPick" class="vh" accept="image/*" multiple> <span aria-hidden="true">🖼️</span> <span data-i18n="ps.pick">Choisir des photos</span></label>
+          </div>
+          <div class="ps-thumbs" id="psThumbs"></div>
+          <p class="ps-tips-title" data-i18n="ps.tipsTitle">Pour un résultat fidèle :</p>
+          <ul class="ps-tips">
+            <li data-i18n="ps.tip1">tous les côtés : face, dos et profil</li>
+            <li data-i18n="ps.tip2">un gros plan de la matière (tissu, cuir, métal…)</li>
+            <li data-i18n="ps.tip3">les détails : étiquette, broderie, boutons, fermeture</li>
+            <li data-i18n="ps.tip4">à la lumière du jour, sans filtre, pour des couleurs justes</li>
+          </ul>
+        </div>
       </div>
       <div class="order-cta">
         <a class="btn btn-wa" id="waBtn" target="_blank" rel="noopener" data-i18n="order.wa">Commander sur WhatsApp</a>
+        <button type="button" class="btn btn-wa ps-share" id="psShare" hidden data-i18n="ps.share">② Envoyer les photos</button>
+        <p class="ps-note" id="psNote" hidden></p>
         <a class="btn btn-ghost" id="mailBtn" data-i18n="order.mail">Ou par e-mail</a>
         <p class="order-terms"><span data-i18n="order.terms">En commandant, vous acceptez nos</span> <button type="button" class="foot-link" data-open-terms data-i18n="footer.terms">Conditions générales</button></p>
       </div>
@@ -341,10 +366,10 @@
 
   <!-- données modifiées depuis la lettre de contrôle (null = valeurs de data.js) -->
   <script id="site-data" type="application/json">null</script>
-  <script src="data.js?v=20261128k"></script>
-  <script src="i18n.js?v=20261128k"></script>
-  <script src="terms.js?v=20261128k"></script>
-  <script src="app.js?v=20261128k"></script>
-  <script src="admin.js?v=20261128k"></script>
+  <script src="data.js?v=20261130a"></script>
+  <script src="i18n.js?v=20261130a"></script>
+  <script src="terms.js?v=20261130a"></script>
+  <script src="app.js?v=20261130a"></script>
+  <script src="admin.js?v=20261130a"></script>
 </body>
 </html>

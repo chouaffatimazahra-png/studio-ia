@@ -18,6 +18,7 @@ content:
           - { name: owner, label: "Nom complet (bas du site)", type: string }
           - { name: whatsapp, label: "WhatsApp (sans +, ex : 213667526459)", type: string }
           - { name: email, label: "E-mail (le bouton apparaît s'il est rempli)", type: string }
+          - { name: paypal, label: "PayPal.Me (ex : studioia → boutons « Payer » sous les packs ; vide = cachés)", type: string }
           - { name: currency, label: "Monnaie", type: string }
           - name: social
             label: "Réseaux sociaux (liens complets https://…)"

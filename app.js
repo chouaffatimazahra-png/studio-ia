@@ -480,6 +480,15 @@ function startSite(savedData) {
         <div class="mini-buy"><div class="price">${money(p.price)} <small>${esc(SITE.currency || "")} · ${t("period.once")}</small></div>
           <button class="btn btn-ghost" data-pick="${p.id}">${t("packs.choose")}</button></div>
       </div>`).join("");
+    // paiement en un clic : lien PayPal.Me (site.paypal = nom ou lien paypal.me/…) avec le montant du pack ; caché si vide
+    const pp = String(SITE.paypal || "").trim().replace(/^https?:\/\/(www\.)?paypal\.me\//i, "").replace(/[/?#].*$/, "");
+    const payBox = $("#packsPay");
+    if (payBox) {
+      const payable = PACKS.filter((p) => +p.price > 0);
+      payBox.hidden = !pp || !payable.length;
+      $("#payBtns").innerHTML = pp ? payable.map((p) =>
+        `<a class="btn btn-ghost pay-btn" target="_blank" rel="noopener" href="https://paypal.me/${encodeURIComponent(pp)}/${+p.price}${SITE.currency === "EUR" ? "EUR" : "USD"}">${esc(packName(p))} · ${money(p.price)}</a>`).join("") : "";
+    }
   }
   const pickPack = (e) => {
     const b = e.target.closest("[data-pick]"); if (!b) return;
@@ -490,6 +499,32 @@ function startSite(savedData) {
   };
   $("#packsGrid").onclick = pickPack;
   if ($("#packsMini")) $("#packsMini").onclick = pickPack;
+
+  /* PHOTOS PRODUIT : appareil photo ou galerie, envoyées dans WhatsApp par le menu de partage du téléphone.
+     Rien n'est envoyé à un serveur. Un site ne peut pas joindre de photo à un lien wa.me : on envoie d'abord
+     la commande (la conversation s'ouvre), puis « Envoyer les photos » → WhatsApp → conversation STUDIO·IA. */
+  const photos = [];
+  const MAX_PH = 10;
+  const canShareFiles = () => {
+    try { return photos.length > 0 && !!navigator.canShare && navigator.canShare({ files: photos }); } catch (_) { return false; }
+  };
+  function renderThumbs() {
+    const box = $("#psThumbs"); if (!box) return;
+    box.querySelectorAll("img").forEach((im) => URL.revokeObjectURL(im.src));
+    box.innerHTML = photos.map((f, i) => `<figure><img src="${URL.createObjectURL(f)}" alt=""><button type="button" data-rm="${i}" aria-label="${esc(t("ps.remove"))}">×</button></figure>`).join("");
+  }
+  const addPhotos = (list) => {
+    for (const f of list || []) if (/^image\//.test(f.type) && photos.length < MAX_PH) photos.push(f);
+    renderThumbs(); update();
+  };
+  ["#psCam", "#psPick"].forEach((id) => { const el = $(id); if (el) el.addEventListener("change", (e) => { addPhotos(e.target.files); e.target.value = ""; }); });
+  if ($("#psThumbs")) $("#psThumbs").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-rm]"); if (!b) return;
+    photos.splice(+b.dataset.rm, 1); renderThumbs(); update();
+  });
+  if ($("#psShare")) $("#psShare").addEventListener("click", async () => {
+    try { await navigator.share({ files: photos, text: t("ps.shareText", { b: SITE.brand }) }); } catch (_) { /* partage annulé */ }
+  });
 
   /* SUMMARY + WHATSAPP */
   function update() {
@@ -511,8 +546,15 @@ function startSite(savedData) {
     }
     $("#summary").innerHTML = rows.map(([k, v]) => `<li>${k} : <b>${esc(v)}</b></li>`).join("");
 
-    const msg = `${t("msg.hello", { b: SITE.brand })}\n${t("msg.want")}\n` + rows.map(([k, v]) => `• ${k} : ${v}`).join("\n") + `\n\n${t("msg.preview")}`;
+    const nPh = photos.length;
+    const msg = `${t("msg.hello", { b: SITE.brand })}\n${t("msg.want")}\n` + rows.map(([k, v]) => `• ${k} : ${v}`).join("\n")
+      + (nPh ? `\n${t("msg.photos", { n: nPh })}` : "") + `\n\n${t("msg.preview")}`;
     $("#waBtn").href = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(msg)}`;
+    // avec des photos : ① envoyer la commande, ② envoyer les photos (si le téléphone sait partager des fichiers)
+    const share = canShareFiles();
+    $("#waBtn").textContent = nPh && share ? t("order.wa1") : t("order.wa");
+    if ($("#psShare")) $("#psShare").hidden = !share;
+    if ($("#psNote")) { $("#psNote").hidden = !nPh; $("#psNote").textContent = nPh ? t(share ? "ps.noteShare" : "ps.noteAttach") : ""; }
     // bouton « Je participe » (offre avant / après) → message WhatsApp déjà écrit
     $("#proofBtn").href = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(t("msg.proof", { b: SITE.brand }))}`;
     $("#mailBtn").hidden = !SITE.email || /exemple|example/.test(SITE.email); // caché tant que l'e-mail n'est pas le vrai
