@@ -480,12 +480,15 @@ function startSite(savedData) {
         <div class="mini-buy"><div class="price">${money(p.price)} <small>${esc(SITE.currency || "")} · ${t("period.once")}</small></div>
           <button class="btn btn-ghost" data-pick="${p.id}">${t("packs.choose")}</button></div>
       </div>`).join("");
-    // paiement en un clic : lien PayPal.Me (site.paypal = nom ou lien paypal.me/…) avec le montant du pack ; caché si vide
+    // paiement PayPal : sans site.paypal → encadré « facture PayPal après l'aperçu » (envoyée à la main) ;
+    // avec site.paypal (nom ou lien paypal.me/…, lien commercial) → un bouton « payer » par pack avec son montant
     const pp = String(SITE.paypal || "").trim().replace(/^https?:\/\/(www\.)?paypal\.me\//i, "").replace(/[/?#].*$/, "");
     const payBox = $("#packsPay");
     if (payBox) {
       const payable = PACKS.filter((p) => +p.price > 0);
-      payBox.hidden = !pp || !payable.length;
+      $("#payTitle").textContent = t(pp ? "pay.title" : "pay.titleInvoice");
+      $("#payNote").textContent = t(pp ? "pay.note" : "pay.noteInvoice");
+      $("#payBtns").hidden = !pp;
       $("#payBtns").innerHTML = pp ? payable.map((p) =>
         `<a class="btn btn-ghost pay-btn" target="_blank" rel="noopener" href="https://paypal.me/${encodeURIComponent(pp)}/${+p.price}${SITE.currency === "EUR" ? "EUR" : "USD"}">${esc(packName(p))} · ${money(p.price)}</a>`).join("") : "";
     }

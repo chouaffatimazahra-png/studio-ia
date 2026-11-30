@@ -775,4 +775,5 @@ html.admin-open { overflow: hidden; }
 .packs-pay[hidden] { display: none; }
 .pay-title { font-family: var(--serif); font-size: 1.2rem; }
 .pay-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-top: .8rem; }
+.pay-btns[hidden] { display: none; }
 .pay-note { margin-top: .7rem; color: var(--muted); font-size: .8rem; }

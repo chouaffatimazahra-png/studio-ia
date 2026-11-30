@@ -16,7 +16,7 @@ const SITE = {
   // image affichée pendant le chargement de chaque vidéo (même ordre) → jamais d'écran noir
   heroPoster: ["assets/hero-frames/shot1-studio-dark.webp", "assets/hero-frames/shot3-portrait-bijoux.webp"],
   heroPosterMobile: ["assets/hero-frames/hero-mobile-1-studio.webp", "assets/hero-frames/hero-mobile-2-mannequin.webp"],
-  currency: "USD",                     // prix internationaux ; Algérie = devis en dinars sur WhatsApp
+  currency: "USD",                     // prix en dollars (clients internationaux) ; paiement : facture PayPal
   owner: "",                           // ← الاسم الكامل (يبان لتحت فالموقع) — يتبدل من لوحة التحكم
   social: { instagram: "", tiktok: "", facebook: "", linkedin: "", higgsfield: "" }, // روابط https://…
 };

@@ -30,7 +30,7 @@
   <!-- polices Google chargées sans bloquer la page (si Google est lent, le site s'affiche quand même) -->
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600&family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600&family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="style.css?v=20261130a" />
+  <link rel="stylesheet" href="style.css?v=20261130b" />
   <!-- téléphone : la 1re image du film d’accueil arrive tout de suite -->
   <link rel="preload" as="image" href="assets/hero-frames/hero-mobile-1-studio.webp" media="(max-width: 700px)" />
   <link rel="preload" as="image" href="assets/hero-frames/shot1-studio-dark.webp" media="(min-width: 701px)" />
@@ -261,14 +261,14 @@
     </div>
     <div class="packs" id="packsGrid"></div>
     <div class="packs-mini" id="packsMini"></div>
-    <!-- paiement PayPal.Me (lien « commercial », sans compte Business) : visible seulement si site.paypal est rempli -->
-    <div class="packs-pay" id="packsPay" hidden>
-      <p class="pay-title" data-i18n="pay.title">Aperçu validé ? Payez votre pack en un clic</p>
+    <!-- paiement PayPal : pour l'instant facture PayPal envoyée à la main après l'aperçu (site.paypal vide) ;
+         quand site.paypal (PayPal.Me commercial) est rempli, des boutons « payer » par pack apparaissent -->
+    <div class="packs-pay" id="packsPay">
+      <p class="pay-title" id="payTitle" data-i18n="pay.titleInvoice">🔒 Paiement sécurisé par PayPal</p>
       <div class="pay-btns" id="payBtns"></div>
-      <p class="pay-note" data-i18n="pay.note">Paiement sécurisé via PayPal (et par carte dans de nombreux pays). Vous préférez une facture ? Demandez-la sur WhatsApp.</p>
+      <p class="pay-note" id="payNote" data-i18n="pay.noteInvoice">Après votre aperçu gratuit, nous vous envoyons une facture PayPal : vous payez avec votre compte PayPal ou par carte bancaire, sans créer de compte.</p>
     </div>
     <p class="packs-note reveal" data-i18n-html="packs.note">Dans tous les packs : <b>garantie fidélité</b>, <b>aperçu gratuit</b> avant paiement, tous les formats (9:16, 4:5, 1:1, fond blanc) et droits commerciaux. <b>Égérie exclusive</b> en option.</p>
-    <p class="packs-dz reveal" data-i18n="packs.dz">🇩🇿 En Algérie : tarifs en dinars sur WhatsApp.</p>
   </section>
 
   <!-- COMMANDE -->
@@ -366,10 +366,10 @@
 
   <!-- données modifiées depuis la lettre de contrôle (null = valeurs de data.js) -->
   <script id="site-data" type="application/json">null</script>
-  <script src="data.js?v=20261130a"></script>
-  <script src="i18n.js?v=20261130a"></script>
-  <script src="terms.js?v=20261130a"></script>
-  <script src="app.js?v=20261130a"></script>
-  <script src="admin.js?v=20261130a"></script>
+  <script src="data.js?v=20261130b"></script>
+  <script src="i18n.js?v=20261130b"></script>
+  <script src="terms.js?v=20261130b"></script>
+  <script src="app.js?v=20261130b"></script>
+  <script src="admin.js?v=20261130b"></script>
 </body>
 </html>
