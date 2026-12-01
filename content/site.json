@@ -1145,6 +1145,20 @@
   ],
   "portfolio": [
     {
+      "title": "Lunettes · collection Caméléon",
+      "tag": "Accessoires",
+      "quality": "ultra",
+      "video": "assets/portfolio/lunettes-cameleon.mp4",
+      "poster": "assets/portfolio/lunettes-cameleon.webp"
+    },
+    {
+      "title": "Lunettes · les coulisses qui n'existent pas",
+      "tag": "Accessoires",
+      "quality": "ultra",
+      "video": "assets/portfolio/lunettes-coulisses.mp4",
+      "poster": "assets/portfolio/lunettes-coulisses.webp"
+    },
+    {
       "title": "Karakou · des toits de la Casbah",
       "tag": "Mode · Traditionnel",
       "quality": "ultra",
